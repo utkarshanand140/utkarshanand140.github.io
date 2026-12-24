@@ -1,8 +1,8 @@
 ---
+import '@fontsource-variable/host-grotesk';
 import '../styles/base.css';
-interface Props { title: string; description?: string; direction?: string }
-const { title, description = 'Utkarsh Anand, robotics engineer.', direction } = Astro.props;
-const takes = [['1', '1 Outdoors'], ['2', '2 Hello'], ['3', '3 Trail']];
+interface Props { title: string; description?: string }
+const { title, description = 'Utkarsh Anand builds robots and works on robot safety. Robotics student at RWTH Aachen.' } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -10,21 +10,13 @@ const takes = [['1', '1 Outdoors'], ['2', '2 Hello'], ['3', '3 Trail']];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <!-- Remove at launch -->
     <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <slot />
-    {direction && (
-      <nav class="takes" aria-label="Design directions (review only)">
-        {takes.map(([id, label]) => <a href={`/design/${id}/`} aria-current={id === direction ? 'page' : undefined}>{label}</a>)}
-      </nav>
-    )}
   </body>
 </html>
-<style>
-  .takes { position: fixed; right: .75rem; bottom: .75rem; display: flex; background: #000; padding: 4px; z-index: 50; font: 600 13px/1 system-ui, sans-serif; }
-  .takes a { color: #fff; text-decoration: none; padding: .6rem .7rem; }
-  .takes a[aria-current] { background: #fff; color: #000; }
-</style>

@@ -1,0 +1,61 @@
+---
+// One item in a media row. Its flex-grow equals its aspect ratio, so a row shares one height and nothing is cropped.
+import { Image } from 'astro:assets';
+import { ratio, type Media } from '../data/journey';
+interface Props { item: Media; alone: boolean }
+const { item, alone } = Astro.props;
+---
+<figure class:list={[item.kind, { alone }]} style={`--r:${ratio(item).toFixed(4)}`}>
+  {item.kind === 'image' && <Image src={item.img} alt={item.alt} widths={[480, 800, 1200]} sizes={alone ? '(max-width: 800px) 92vw, 1100px' : '(max-width: 640px) 92vw, 46vw'} />}
+  {item.kind === 'clip' && <video controls muted loop playsinline preload="none" poster={item.poster} width={item.width} height={item.height} aria-label={item.label}><source src={item.src} type="video/mp4" /></video>}
+  {item.kind === 'youtube' && (
+    <a class="play" href={`https://www.youtube.com/watch?v=${item.id}`} data-yt={item.id} data-title={item.title}>
+      {alone && (
+        <svg class="figure" viewBox="0 0 200 300" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path class="ghost" d="M100 92v84M100 104l-34 36 8 34M100 104l34 36-8 34M100 176l-18 52 4 58M100 176l18 52-4 58" /><rect class="ghost" x="80" y="34" width="40" height="40" rx="12" />
+          <g transform="rotate(24 100 288)"><path d="M100 92v84M100 104l-46 14-22 -24M100 104l44 24 26-20M100 176l-20 52 6 58M100 176l22 48-8 62" /><rect x="80" y="34" width="40" height="40" rx="12" /></g>
+          <path class="floor" d="M10 292h180" />
+        </svg>
+      )}
+      <span class="label"><svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="currentColor" /></svg><span><b>{item.title}</b>{item.by}, {item.length}</span></span>
+    </a>
+  )}
+  {item.kind === 'youtube' ? <figcaption>Video by {item.by}. Pressing play loads it from YouTube.</figcaption> : <figcaption>{item.caption}</figcaption>}
+</figure>
+
+<style>
+  figure { flex: var(--r) 1 0; min-width: 0; }
+  figure.alone { flex: 0 1 100%; }
+  img, video { width: 100%; }
+  video { background: #000; aspect-ratio: var(--r); }
+  figcaption { font-size: .95rem; padding-top: .6rem; }
+  .play { position: relative; display: block; aspect-ratio: 16 / 9; background: #14181a; color: #fff; text-decoration: none; overflow: hidden; }
+  figure { container-type: inline-size; }
+  .figure { position: absolute; right: 12%; top: 9%; height: 82%; width: auto; overflow: visible; stroke: var(--coral); stroke-width: 13; }
+  .figure .ghost { stroke: #3a4447; }
+  .figure .floor { stroke: #8b9699; stroke-width: 3; }
+  .label { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 4cqi; padding: 6cqi; }
+  .label b { display: block; font-size: clamp(1.3rem, 6.6cqi, 4.2rem); font-weight: 600; letter-spacing: -.04em; line-height: 1; margin-bottom: .6rem; max-width: 9em; text-wrap: balance; }
+  .label span { font-size: .95rem; }
+  .label svg { flex: none; width: clamp(1.4rem, 5cqi, 3rem); }
+  .play:hover b { text-decoration: underline; text-decoration-thickness: 3px; }
+  figure :global(iframe) { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+  @media (max-width: 640px) { figure { flex-basis: 100%; } figure.clip { max-width: 20rem; } }
+</style>
+
+<script>
+  // Nothing is requested from YouTube until a visitor presses play. Without JavaScript the link opens YouTube.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-yt]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+      f.title = a.dataset.title ?? 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      a.replaceWith(f);
+      f.focus();
+    }),
+  );
+</script>

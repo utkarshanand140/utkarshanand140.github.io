@@ -3,22 +3,16 @@
 
 export const person = {
   name: 'Utkarsh Anand',
-  role: 'Robotics systems engineer',
+  role: 'Robotics engineer',
   now: 'Robot Software Integration Intern, Synapticon',
   place: 'Germany',
-  statement: 'I work on robots that stay predictable when something goes wrong.',
-  description:
-    'I am an M.Sc. robotics student at RWTH Aachen University, working on safe robot operation at Synapticon. Before this I led the electronics work on heavy-duty quadrupeds at Strider Robotics, from battery systems to emergency stops.',
+  statement: 'I work on robots that stay safe and reliable when something goes wrong.',
+  intro: [
+    'I trained as an electrical engineer and kept ending up next to robots: one inside a rocket, then a few that walk.',
+    'Now I study robotics at RWTH Aachen and work on robot software at Synapticon. What interests me most right now is functional safety: making sure a robot does the right thing when a part of it fails.',
+  ],
+  focus: ['Functional safety', 'Safe, reliable robots', 'More robotics projects'],
 };
-
-export const features = [
-  'RF-based emergency stop systems for quadrupeds',
-  'Battery management for high transient locomotion loads',
-  'RTOS firmware on STM32, CAN and CAN-FD',
-  'LiDAR and camera health monitoring in ROS 2',
-  'PCB design in KiCad',
-  'Python, C, C++, MATLAB',
-];
 
 export const links = [
   { label: 'Email', href: 'mailto:utkarshanand221@gmail.com', text: 'utkarshanand221@gmail.com' },

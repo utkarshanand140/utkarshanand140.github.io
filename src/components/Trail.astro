@@ -1,0 +1,72 @@
+---
+// Sticky chapter bar. The robot walks between stops as the visitor scrolls the journey.
+import { chapters } from '../data/journey';
+---
+<nav class="trail" aria-label="Journey">
+  <ol>{chapters.map((c) => <li><a href={`#${c.id}`}><b>{c.stop}</b><span>{c.when}</span></a></li>)}</ol>
+  <svg class="dog" viewBox="-130 -140 260 146" aria-hidden="true">
+    <g data-legs stroke="#8aa394" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="-62,-90 -98,-47 -56,0" /><polyline points="62,-90 14,-53 40,0" /></g>
+    <g data-body><rect x="-84" y="-118" width="168" height="38" rx="12" fill="#ff8a80" /><rect x="70" y="-128" width="44" height="30" rx="9" fill="#ff8a80" /><circle cx="101" cy="-113" r="5.5" fill="#20382b" /></g>
+    <g data-legs stroke="#eef1e8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="-62,-90 -110,-53 -84,0" /><polyline points="62,-90 26,-47 68,0" /></g>
+  </svg>
+</nav>
+
+<style>
+  .trail { position: sticky; top: 0; z-index: 5; background: var(--pine); color: var(--moss); padding: 0 var(--edge); }
+  ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 2px solid #8aa394; }
+  a { display: block; text-decoration: none; padding: .7rem 0 2.6rem; line-height: 1.2; }
+  b { font-weight: 600; margin-right: .6em; }
+  span { font-size: .9rem; color: #b9c9be; white-space: nowrap; }
+  a[aria-current] b { color: var(--coral); }
+  a:hover b { text-decoration: underline; }
+  .dog { position: absolute; left: var(--edge); bottom: 1px; width: 70px; pointer-events: none; overflow: visible; }
+  @media (max-width: 1000px) { span { display: none; } }
+  @media (max-width: 640px) {
+    b { font-size: 1rem; margin: 0; }
+    .dog { width: 58px; }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('.trail')!;
+  const dog = nav.querySelector<SVGElement>('.dog')!;
+  const body = nav.querySelector('[data-body]')!;
+  const legs = [...nav.querySelectorAll('[data-legs] polyline')];
+  const links = [...nav.querySelectorAll('a')];
+  const stops = links.map((a) => document.querySelector<HTMLElement>(a.hash)!);
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const hips = [-62, 62, -62, 62], phases = [0.5, 0, 0, 0.5], L = 56; // trot: diagonal pairs together
+
+  // Two-link inverse kinematics: place the foot, solve for the knee.
+  function leg(hx: number, hy: number, fx: number, fy: number) {
+    const dx = fx - hx, dy = fy - hy, d = Math.min(Math.hypot(dx, dy), 2 * L - 1);
+    const a = Math.atan2(dy, dx) + Math.acos(d / (2 * L));
+    return `${hx},${hy} ${hx + L * Math.cos(a)},${hy + L * Math.sin(a)} ${fx},${fy}`;
+  }
+  function pose(t: number) {
+    const bob = Math.sin(t * Math.PI * 4) * 2;
+    body.setAttribute('transform', `translate(0 ${bob})`);
+    legs.forEach((el, i) => {
+      const c = (((t + phases[i]) % 1) + 1) % 1, stance = c < 0.5;
+      const s = stance ? 1 - c * 4 : -1 + (c - 0.5) * 4;
+      el.setAttribute('points', leg(hips[i], -90 + bob, hips[i] + s * 24, stance ? 0 : -Math.sin((c - 0.5) * 2 * Math.PI) * 18));
+    });
+  }
+  function update() {
+    const line = nav.offsetHeight + 6; // a little slack, so a jump lands inside its chapter
+    const tops = stops.map((s) => s.getBoundingClientRect().top - line);
+    let i = 0;
+    tops.forEach((t, k) => { if (t <= 0) i = k; });
+    const inside = Math.min(1, Math.max(0, -tops[i] / stops[i].offsetHeight));
+    const width = nav.querySelector('ol')!.clientWidth;
+    const x = Math.min(((i + inside) / stops.length) * width, width - dog.clientWidth);
+    links.forEach((a, k) => (k === i && tops[0] <= 0 ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    dog.style.transform = `translateX(${still.matches ? (i / stops.length) * width : x}px)`;
+    if (!still.matches) pose(0.12 + x / 44);
+  }
+  let queued = false;
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  update();
+</script>
