@@ -70,7 +70,7 @@ npm run build    # type check, then static build into dist/
 - Contamination case study: numbers come from the code, not from `docs/Architecture.png`, which gives a different time window (1.5 s; the code uses 4 s). No accuracy figure exists, so none is claimed.
 - The CV supports the radio emergency stop, battery system and CAN work at Strider.
 - Altair altitude: the team's video says 10,331 ft, the STEWIE README says about 10,380 ft. The page says "just over 10,300 feet".
-- Quadruped case study uses only the public thesis PDF (linked on the page). Credit as the thesis does: safety board hardware is by Strider's team, its firmware, the emergency stop and the battery pack are the owner's.. Nothing internal to Strider Robotics or Synapticon.
+- Quadruped case study uses only the public thesis PDF (linked on the page). Credit as the thesis does: safety board hardware is by Strider's team, its firmware, the emergency stop and the battery pack are the owner's. Nothing internal to Strider Robotics or Synapticon.
 - Do not carry over the phone number from the old repo, or the student number and names in the thesis.
 - Do not use the launch photo with a watermark (old album `23.JPG`) without permission.
 
