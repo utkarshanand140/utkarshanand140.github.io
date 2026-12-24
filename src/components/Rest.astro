@@ -1,0 +1,36 @@
+---
+// Shared lower half of the front page. Each design styles these classes itself.
+import { links, history, publications, patents, education, writing } from '../data/profile';
+import { more } from '../data/projects';
+interface Props { showWork?: boolean; skip?: string[] }
+const { showWork = true, skip = [] } = Astro.props;
+---
+<div class="rest">
+  {showWork && (
+    <section class="r-more" id="more">
+      <h2>Other things I built</h2>
+      <ul>{more.filter((p) => !skip.includes(p.title)).map((p) => <li><h3>{p.href ? <a href={p.href}>{p.title}</a> : p.title}</h3><p>{p.note}</p><span>{p.year}</span></li>)}</ul>
+    </section>
+  )}
+  <section class="r-jobs" id="jobs">
+    <h2>Where I have worked</h2>
+    <ul>{history.map((h) => <li><h3>{h.org}</h3><p>{h.role}. {h.note}</p><span>{h.from.slice(0, 4)}{h.to ? (h.to.slice(0, 4) !== h.from.slice(0, 4) ? ` to ${h.to.slice(0, 4)}` : '') : ' to now'}</span></li>)}</ul>
+  </section>
+  <section class="r-papers">
+    <h2>Papers, patents, study</h2>
+    <ul>
+      {publications.map((p) => <li><h3><a href={p.href}>{p.title}</a></h3><p>{p.venue}</p><span>{p.year}</span></li>)}
+      {patents.map((p) => <li><h3>{p.title}</h3><p>Indian patent application {p.number}</p><span>{p.year}</span></li>)}
+      {education.map((e) => <li><h3>{e.degree}</h3><p>{e.school}</p><span>{e.years}</span></li>)}
+    </ul>
+  </section>
+  <section class="r-writing">
+    <h2>Writing</h2>
+    <ul>{writing.map((w) => <li><h3>{w.title}</h3><p></p><span>{w.date.slice(0, 4)}</span></li>)}</ul>
+  </section>
+  <footer class="r-contact" id="contact">
+    <h2>Say hello</h2>
+    <p><a href={links[0].href}>{links[0].text}</a></p>
+    <ul>{links.slice(1).map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+  </footer>
+</div>

@@ -35,7 +35,7 @@ export const history = [
   { from: '2023-07', to: '2023-11', org: 'IIT Roorkee', role: 'Power Electronics Intern', note: 'Solar-powered sensing devices for trees: PCBs and power electronics.' },
   { from: '2023-01', to: '2023-06', org: 'Indian Institute of Science', role: 'Summer Research Fellow', note: 'Neural networks for multiphase flow computations; a web app for gas carburizing simulation.' },
   { from: '2022-12', to: '2023-01', org: 'DRDO', role: 'Computer Vision Intern', note: 'Automated image annotation tool that cut annotation time by 96%.' },
-  { from: '2021-10', to: '2023-09', org: 'thrustMIT rocketry team', role: 'Head of Payload, Launch Operations Lead', note: 'Payloads for a 10,000 ft sounding rocket, including a patented radial deployment mechanism.' },
+  { from: '2021-10', to: '2023-09', org: 'thrustMIT rocketry team', role: 'Head of Payload, Launch Operations Lead', note: 'Payloads for a 10,000 ft sounding rocket, with a published patent application for the deployment mechanism.' },
 ];
 
 export const publications = [

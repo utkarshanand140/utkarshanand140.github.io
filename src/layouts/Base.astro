@@ -1,9 +1,8 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
 import '../styles/base.css';
-interface Props { title: string; description?: string; direction?: 'a' | 'b' | 'c' }
-const { title, description = 'Utkarsh Anand, robotics systems engineer.', direction } = Astro.props;
-const takes = [['a', 'A  Datasheet'], ['b', 'B  Field'], ['c', 'C  Index']];
+interface Props { title: string; description?: string; direction?: string }
+const { title, description = 'Utkarsh Anand, robotics engineer.', direction } = Astro.props;
+const takes = [['1', '1 Outdoors'], ['2', '2 Hello'], ['3', '3 Trail']];
 ---
 <!doctype html>
 <html lang="en">
@@ -19,16 +18,13 @@ const takes = [['a', 'A  Datasheet'], ['b', 'B  Field'], ['c', 'C  Index']];
     <slot />
     {direction && (
       <nav class="takes" aria-label="Design directions (review only)">
-        {takes.map(([id, label]) => (
-          <a href={`/design/${id}/`} aria-current={id === direction ? 'page' : undefined}>{label}</a>
-        ))}
+        {takes.map(([id, label]) => <a href={`/design/${id}/`} aria-current={id === direction ? 'page' : undefined}>{label}</a>)}
       </nav>
     )}
   </body>
 </html>
 <style>
-  .takes { position: fixed; left: 50%; bottom: .75rem; transform: translateX(-50%); display: flex; gap: 2px; background: #000; padding: 4px; z-index: 10; white-space: pre; box-shadow: 0 6px 24px rgb(0 0 0 / .3); }
-  .takes a { color: #fff; text-decoration: none; padding: .4rem .7rem; font-size: .8125rem; font-weight: 600; }
-  .takes a[aria-current] { background: var(--signal); color: #000; }
-  @media print { .takes { display: none; } }
+  .takes { position: fixed; right: .75rem; bottom: .75rem; display: flex; background: #000; padding: 4px; z-index: 50; font: 600 13px/1 system-ui, sans-serif; }
+  .takes a { color: #fff; text-decoration: none; padding: .6rem .7rem; }
+  .takes a[aria-current] { background: #fff; color: #000; }
 </style>

@@ -14,7 +14,7 @@ export const lead = [
     alt: 'LiDAR, stereo camera and green status light mounted on a test rig by a window',
     caption: 'Test rig with SICK LiDAR, camera and status light',
     summary: 'A robot should know when dust, water or mud has blinded its sensors. This ROS 2 system fuses LiDAR and camera signals and reports Normal, Reduced or Critical.',
-    spec: [['Sensors', 'LiDAR, RGB camera'], ['Stack', 'ROS 2 Jazzy, Python, OpenCV'], ['Output', 'Three health states'], ['Team', 'Four students']],
+    spec: [['Sensors', 'LiDAR, RGB camera'], ['Stack', 'ROS 2 Jazzy, Python, OpenCV'], ['Output', 'Three health states']],
   },
   {
     title: 'Quadruped battery and emergency stop', year: '2024', image: quadruped,

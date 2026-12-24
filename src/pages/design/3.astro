@@ -1,0 +1,179 @@
+---
+// Direction 3, Trail: an illustrated journey. A small quadruped walks through it as the visitor scrolls.
+// Without JavaScript, or with reduced motion, the four stops simply stack as still scenes.
+import '@fontsource-variable/baloo-2';
+import '@fontsource/mukta/400.css';
+import '@fontsource/mukta/600.css';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Rest from '../../components/Rest.astro';
+import team from '../../assets/img/thrustmit-team.jpg';
+import forest from '../../assets/img/quadruped-forest.jpg';
+import rig from '../../assets/img/contamination-rig.jpg';
+
+const pines = [[60, 150], [170, 210], [290, 170], [420, 240], [1130, 200], [1250, 260], [1370, 180], [1480, 230], [1570, 160]];
+---
+<Base title="3 · Trail · Utkarsh Anand" direction="3">
+  <main id="main">
+    <div class="trail" id="trail">
+      <div class="view">
+        <nav aria-label="Sections"><a href="#more">Work</a><a href="#jobs">Experience</a><a href="#contact">Contact</a></nav>
+        <div class="world">
+          <section class="stop" style="--sky:#ffd9a8">
+            <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <circle cx="1240" cy="300" r="90" fill="#fff3d6" />
+              <path d="M0 640h180l50-120h260l60 120h330l40-80h210l50 80h420v260H0z" fill="#e08a55" />
+              <path d="M0 700q400-60 800-10t800-20v230H0z" fill="#c96a3f" />
+              <g id="rocket"><path d="M1120 740V430q18-70 36 0v310z" fill="#c4283a" /><path d="M1120 470V430q18-70 36 0v40z" fill="#fff" /><path d="M1120 470h36v34h-36z" fill="#f4b63f" /><path d="M1120 690l-24 50h24zM1156 690l24 50h-24z" fill="#fff" /><path class="flame" d="M1124 742h28l-14 80z" fill="#ffe08a" /></g>
+              <path d="M1080 740h116v14h-116z" fill="#6b3325" />
+              <g fill="#5f7f4a"><circle cx="330" cy="735" r="16" /><circle cx="352" cy="738" r="22" /><circle cx="1430" cy="738" r="20" /><circle cx="1452" cy="742" r="14" /></g>
+            </svg>
+            <div class="card">
+              <h1>Hi, I’m Utkarsh.<br />I build robots.</h1>
+              <p>It started with rockets. For two years I led payloads on the thrustMIT student team, and in 2023 our stabilising robot STEWIE flew on Altair in New Mexico.</p>
+              <Image src={team} alt="The thrustMIT team with their rocket and an Indian flag" widths={[320, 640]} sizes="320px" loading="eager" />
+            </div>
+          </section>
+          <section class="stop" style="--sky:#bfe3d0;--ground:#4f9270">
+            <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <path d="M0 600q200-120 420-40t420-30 420 20 340-40v390H0z" fill="#8cc3a5" />
+              {pines.map(([x, h]) => <g><path d={`M${x} ${745 - h}l${h * 0.28} ${h * 0.45}h-${h * 0.12}l${h * 0.18} ${h * 0.42}h-${h * 0.68}l${h * 0.18}-${h * 0.42}h-${h * 0.12}z`} fill="#2f6b52" /><path d={`M${x - 6} ${745 - h * 0.14}h12v${h * 0.14}h-12z`} fill="#5a3d2b" /></g>)}
+              <path d="M0 720q400-30 800 0t800-10v190H0z" fill="#4f9270" />
+            </svg>
+            <div class="card">
+              <h2>Then they grew legs</h2>
+              <p>At Strider Robotics in Bengaluru I led the electronics for heavy walking robots: batteries, firmware, and the emergency stop that shuts it all down.</p>
+              <Image src={forest} alt="Utkarsh beside a four-legged robot in a pine forest" widths={[320, 640]} sizes="320px" />
+            </div>
+          </section>
+          <section class="stop" style="--sky:#bcd6f5;--ground:#3c6399">
+            <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <g fill="#8fb3df"><path d="M0 620h90v-60l45-40 45 40v60h70v-90l40-36 40 36v90h120v-50l50-44 50 44v50h600v-70l45-40 45 40v70h80v-40l40-36 40 36v40h240v280H0z" /></g>
+              <g fill="#5f88bd"><path d="M1090 720V360l28-150 28 150v360z" /><path d="M1146 720V500h40q0-90 70-110 70 20 70 110h30v220z" /><path d="M1250 395v-50h12v50z" /><path d="M1356 720V480q30-70 60-90 30 20 60 90v240z" /></g>
+              <g fill="#bcd6f5"><path d="M1108 420h20v60h-20zM1180 560h22v90h-22zM1228 560h22v90h-22zM1276 560h22v90h-22zM1386 540h16v130h-16zM1428 540h16v130h-16z" /></g>
+              <path d="M0 720q400-24 800 0t800-6v186H0z" fill="#3c6399" />
+            </svg>
+            <div class="card">
+              <h2>Now I teach them to doubt</h2>
+              <p>At RWTH Aachen I worked on a system that tells a robot when dust, water or mud has covered its LiDAR and camera, before it trusts what it sees.</p>
+              <Image src={rig} alt="LiDAR, camera and green status light on a test rig" widths={[320, 640]} sizes="320px" />
+            </div>
+          </section>
+          <section class="stop" style="--sky:#f6c9cf;--ground:#a84a63">
+            <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <path d="M0 640q260-150 560-60t520-40 520 30v330H0z" fill="#e59aa8" />
+              <path d="M0 720q400-30 800 0t800-10v190H0z" fill="#a84a63" />
+              <g stroke="#4b1f35" stroke-linecap="round" fill="none"><path d="M1200 720V600" stroke-width="56" /><path d="M1200 600L1110 420" stroke-width="40" /><path d="M1110 420L1290 330" stroke-width="32" /><path d="M1290 330v60" stroke-width="22" /></g>
+              <g fill="#ffe3e6"><circle cx="1200" cy="600" r="16" /><circle cx="1110" cy="420" r="13" /><circle cx="1290" cy="330" r="10" /></g>
+              <path d="M1140 720h120v14h-120z" fill="#4b1f35" />
+            </svg>
+            <div class="card">
+              <h2>And to stay safe near people</h2>
+              <p>Today I’m at Synapticon, working on software integration for Positron Safety AI, so robots behave predictably when something goes wrong.</p>
+            </div>
+          </section>
+        </div>
+        <svg class="dog" viewBox="-130 -150 260 170" aria-hidden="true">
+          <g id="far" stroke="#0f1430" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline /><polyline /></g>
+          <g id="body"><rect x="-82" y="-118" width="164" height="38" rx="12" fill="#1d2552" /><rect x="70" y="-126" width="42" height="28" rx="9" fill="#1d2552" /><circle cx="101" cy="-112" r="5" fill="#7dffb0" /><circle cx="-10" cy="-122" r="9" fill="#e5333f" /><rect x="-56" y="-108" width="60" height="6" rx="3" fill="#f4b63f" /></g>
+          <g id="near" stroke="#3a4590" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline /><polyline /></g>
+        </svg>
+      </div>
+    </div>
+    <Rest />
+  </main>
+</Base>
+
+<script>
+  const trail = document.getElementById('trail')!;
+  const world = trail.querySelector<HTMLElement>('.world')!;
+  const view = trail.querySelector<HTMLElement>('.view')!;
+  const stops = [...trail.querySelectorAll<HTMLElement>('.stop')];
+  const skies = stops.map((s) => getComputedStyle(s).getPropertyValue('--sky').trim());
+  const legs = [...trail.querySelectorAll('.dog polyline')];
+  const body = trail.querySelector('#body')!;
+  const rocket = trail.querySelector('#rocket')!;
+  const hips = [-62, 62, -62, 62];
+  const phases = [0.5, 0, 0, 0.5]; // trot: diagonal pairs move together
+  const L = 56;
+
+  // Two-link inverse kinematics: place the foot, solve for the knee.
+  function leg(hx: number, hy: number, fx: number, fy: number) {
+    const dx = fx - hx, dy = fy - hy, d = Math.min(Math.hypot(dx, dy), 2 * L - 1);
+    const a = Math.atan2(dy, dx) + Math.acos(d / (2 * L));
+    return `${hx},${hy} ${hx + L * Math.cos(a)},${hy + L * Math.sin(a)} ${fx},${fy}`;
+  }
+  function pose(t: number) {
+    const bob = Math.sin(t * Math.PI * 4) * 2;
+    body.setAttribute('transform', `translate(0 ${bob})`);
+    legs.forEach((el, i) => {
+      const c = (((t + phases[i]) % 1) + 1) % 1;
+      const stance = c < 0.5;
+      const s = stance ? 1 - c * 4 : -1 + (c - 0.5) * 4;
+      el.setAttribute('points', leg(hips[i], -90 + bob, hips[i] + s * 24, stance ? 0 : -Math.sin((c - 0.5) * 2 * Math.PI) * 18));
+    });
+  }
+  function update() {
+    const span = trail.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, (scrollY - trail.offsetTop) / span)) * (stops.length - 1);
+    world.style.transform = `translateX(${-p * innerWidth}px)`;
+    view.style.backgroundColor = skies[Math.round(p)];
+    rocket.setAttribute('transform', `translate(0 ${-Math.pow(Math.max(0, p - 0.08), 1.6) * 1500})`);
+    trail.classList.toggle('lift', p > 0.08);
+    pose((p * innerWidth) / 170);
+  }
+  pose(0.12);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    trail.classList.add('live');
+    addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>
+
+<style is:global>
+  body { font-family: 'Mukta', sans-serif; background: #fff8ec; color: #1d2552; font-size: 1.125rem; overflow-x: clip; }
+</style>
+<style>
+  .stop { position: relative; height: 100svh; min-height: 36rem; background: var(--sky); overflow: hidden; }
+  .stop > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .dog { display: none; }
+  .live { height: 480vh; }
+  .live .view { position: sticky; top: 0; height: 100svh; overflow: hidden; transition: background-color .6s; }
+  .live .world { display: flex; width: 400vw; height: 100%; will-change: transform; }
+  .live .stop { width: 100vw; flex: none; background: none; min-height: 0; overflow: visible; }
+  .live .dog { display: block; position: absolute; left: 50%; bottom: 9.5svh; width: clamp(150px, 20vw, 270px); transform: translateX(-50%); overflow: visible; }
+  .live .stop + .stop::before { content: ''; position: absolute; z-index: 1; left: -26vw; bottom: 0; width: 52vw; height: 38%; background: var(--ground); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  nav { position: absolute; z-index: 3; top: 1.25rem; right: clamp(1.25rem, 4vw, 3rem); display: flex; gap: 1.5rem; font-weight: 600; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .flame { opacity: 0; }
+  .lift .flame { opacity: 1; }
+  .card { position: absolute; left: clamp(1.25rem, 6vw, 6rem); top: 9svh; width: min(34rem, 88vw); z-index: 2; }
+  h1, h2 { font-family: 'Baloo 2 Variable', sans-serif; font-weight: 700; line-height: .98; letter-spacing: -.02em; }
+  h1 { font-size: clamp(2.6rem, 5.6vw, 5rem); }
+  .card h2 { font-size: clamp(2.3rem, 4.6vw, 4.2rem); }
+  .card p { font-size: 1.2rem; line-height: 1.5; margin-top: .9rem; }
+  .card img { width: min(15rem, 45vw); aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; border: 6px solid #fff; margin-top: 1.1rem; transform: rotate(-2deg); }
+  :global(.rest) { max-width: 72rem; margin: 0 auto; }
+  :global(.rest > section) { padding: 5rem 1.5rem 0; }
+  :global(.rest h2) { font-family: 'Baloo 2 Variable', sans-serif; font-weight: 700; font-size: 2.6rem; line-height: 1; margin-bottom: 1.5rem; }
+  :global(.rest section ul) { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem 3rem; }
+  :global(.rest h3) { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+  :global(.rest section li span) { color: #a84a63; font-weight: 600; }
+  :global(.rest .r-contact) { padding: 6rem 1.5rem 8rem; }
+  :global(.rest .r-contact p) { font-size: clamp(1.2rem, 3.6vw, 2.4rem); font-weight: 600; }
+  :global(.rest .r-contact ul) { display: flex; gap: 2rem; margin-top: 1rem; }
+  @media (max-width: 760px) {
+    .card { top: 8svh; }
+    .card p { font-size: 1.05rem; line-height: 1.4; }
+    .card img { width: 9.5rem; margin-top: .7rem; }
+    :global(.rest section ul) { grid-template-columns: 1fr; }
+  }
+  /* Narrow phones: shrink the landscape and centre its landmark, clipped to its own screen. */
+  @media (max-aspect-ratio: 4/7) {
+    .live .stop > svg { inset: auto; bottom: 0; left: calc(50vw - 99.2svh); width: 128svh; max-width: none; height: 72svh; clip-path: inset(0 calc(28.8svh - 50vw) 0 calc(99.2svh - 50vw)); }
+    .live .stop + .stop::before { height: 28%; }
+    .live .dog { bottom: 5svh; }
+  }
+</style>
