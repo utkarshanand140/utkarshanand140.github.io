@@ -6,11 +6,10 @@ This repo is public. Never put private details (phone numbers, keys, private doc
 ## 1. Current state
 - **Phase:** live since 2026-12-24 at https://utkarshanand140.github.io (public repo of the same name).
 - **Waiting on the owner:** corrections to the draft copy, and the open facts in section 6.
-- **Next:** turn the two old Netlify sites into redirects and update the links on the GitHub profile, only on the owner's go.
-- **Needed from the owner:** new CV PDF.
+- **Next:** nothing planned. The original eight-step plan is finished. New robotics projects are expected; see "Add a project".
+- **Needed from the owner:** new CV PDF. Also the website field on the GitHub profile still has the old address (it redirects).
 - **Publishing:** every push to `main` checks, builds and publishes (`.github/workflows/deploy.yml`). A failed check leaves the live site as it was. So push only what the owner has approved.
-- **Old site fix:** done on 2026-12-24. Template demo pages and another person's awards list were removed from the old repo, pushed, and confirmed gone (404) on the live site.
-- **Also found:** the old blog site serves a placeholder "Lorem ipsum" CV at `utkarsh-blogs.netlify.app/uploads/resume.pdf`. It goes away when that site becomes a redirect.
+- **Old sites:** both Netlify sites (`utkarshanand221`, `utkarsh-blogs`) only redirect here since 2026-12-24. The rules are in `redirect/_redirects` in the repos `personal-website` and `personal_blogs`. If a page address changes here, change it there too. To bring an old site back, revert its last commit. Keep both Netlify sites running, because links on papers and old CVs point to them.
 
 ## 2. What this is
 A from-scratch replacement for a Hugo academic-template site (`utkarshanand140/personal-website`, on Netlify).
@@ -65,7 +64,7 @@ npm run build    # type check, then static build into dist/
   - `order`: the highest number comes first. The generator gives a new project the top number.
   - A project without text below its fields has no page of its own; it links to its first link. All fields are in `src/content.config.ts`.
   - To remove a project, delete its folder and restart the preview.
-- **Add an article:** make `src/content/writing/<slug>/index.md`. Images credited to "Google Search" in the old blog were left out on purpose.
+- **Add an article:** make `src/content/writing/<slug>/index.md` with the fields in `src/content.config.ts`.
 - Case study components: `Row.astro` (photos, clips, videos) and `Verdict.astro` (the try-it panel; it repeats the rules of `contamination_monitor_node.py`, so change both together). `StopDemo.astro` is the emergency stop drawing. It and the chapter bar share the robot in `Dog.astro` and `src/lib/dog.ts`.
 - Formulas: `$...$` and `$$...$$` become MathML at build time through a small plugin in `astro.config.mjs`.
 - `npm audit` reports issues in Astro's build-time SVG optimiser. They do not reach the published site. Do not run `npm audit fix --force`; it downgrades Astro.
@@ -101,3 +100,4 @@ npm run build    # type check, then static build into dist/
 - **2026-12-24:** Built the project template and generator. New large projects now reach the front page, drafts show in the preview, and unfinished projects stop the build. Tested with eight trial projects (one to six large ones, three widths, wrong input), then removed them.
 - **2026-12-24:** Added the print layout, link previews, article feed and README. Checked in Firefox and the built-in Chromium: printed PDFs, reduced motion, no JavaScript, keyboard focus, contrast, headings, touch targets, overflow at 375, 768 and 1280 px. First load of the front page is 433 KB. Lighthouse needs Chrome, which is not installed, so it is left for after launch. `.nvmrc` named a Node version too old for Astro; now 22.24.0.
 - **2026-12-24:** Launched with the owner's go. Scanned all files and history for private details first. The first deploy was refused because Pages was turned on before `main` existed and only allowed `master`; corrected to `main`. All live files match the local build. Lighthouse on mobile, front page: 99 performance, 100 accessibility, 100 best practices, 100 search.
+- **2026-12-24:** Turned both old Netlify sites into redirects with the owner's go and tested all 69 old addresses live. Updated the links in the GitHub profile README.
