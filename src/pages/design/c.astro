@@ -1,0 +1,121 @@
+---
+// Direction C: type leads. The work is a large index; photographs are small and exact.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { person, features, links, history, publications, patents, education, writing } from '../../data/profile';
+import { lead, more } from '../../data/projects';
+import portrait from '../../assets/img/portrait.jpg';
+import Row from "../../components/Row.astro";
+
+const rows = [
+  ...lead.map((p) => ({ title: p.title, note: p.summary, year: p.year, image: p.image, href: '' })),
+  ...more,
+];
+---
+<Base title="C · Index · Utkarsh Anand" direction="c">
+  <header class="mast">
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#history">History</a><a href="#papers">Papers</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>
+    <h1><span>Utkarsh</span> <span>Anand</span></h1>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <p class="statement">{person.statement}</p>
+      <div class="who">
+        <Image src={portrait} alt="Portrait of Utkarsh Anand speaking at a lectern" widths={[200, 400]} sizes="160px" loading="eager" />
+        <p>{person.description}</p>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>Work <sup>{rows.length}</sup></h2>
+      <ul class="index">
+        {rows.map((p, i) => (
+          <li class:list={{ big: i < 2 }}>
+            <Row href={p.href}>
+              <span class="year">{p.year}</span>
+              <span class="text"><strong>{p.title}</strong><span>{p.note}</span></span>
+              {p.image ? <Image src={p.image} alt="" widths={[300, 600]} sizes="(max-width: 760px) 100vw, 260px" /> : <span class="noimg" />}
+            </Row>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="split" id="history">
+      <h2>History</h2>
+      <ol>
+        {history.map((h) => (
+          <li><span class="when">{h.from.slice(0, 4)}{h.to ? '' : ' on'}</span><span><strong>{h.org}</strong> {h.role}</span></li>
+        ))}
+        {education.map((e) => <li><span class="when">{e.years.slice(0, 4)}</span><span><strong>{e.school}</strong> {e.degree}</span></li>)}
+      </ol>
+    </section>
+
+    <section class="split">
+      <h2>Toolbox</h2>
+      <ul class="tools">{features.map((f) => <li>{f}</li>)}</ul>
+    </section>
+
+    <section class="split" id="papers">
+      <h2>Papers and patents</h2>
+      <ul>
+        {publications.map((p) => <li><span class="when">{p.year}</span><span><a href={p.href}>{p.title}</a></span></li>)}
+        {patents.map((p) => <li><span class="when">{p.year}</span><span>{p.title}, patent application {p.number}</span></li>)}
+      </ul>
+    </section>
+
+    <section class="split" id="writing">
+      <h2>Writing</h2>
+      <ul>{writing.map((w) => <li><span class="when">{w.date.slice(0, 4)}</span><span>{w.title}</span></li>)}</ul>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <h2>Talk to me</h2>
+    <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    <p>{person.now}. {person.place}.</p>
+  </footer>
+</Base>
+
+<style>
+  header, section, footer { padding-inline: clamp(1rem, 4vw, 3.5rem); }
+  .mast { background: var(--signal); color: var(--on-signal); padding-bottom: 1.5rem; container-type: inline-size; }
+  .mast nav { display: flex; gap: 1.5rem; flex-wrap: wrap; padding-block: .9rem; border-bottom: 2px solid #111312; font-weight: 700; font-size: .875rem; }
+  .mast a { text-decoration: none; }
+  .mast a:hover { background: #111312; color: #fff; }
+  h1 { font-size: 15.6cqi; font-stretch: 62%; font-weight: 900; line-height: .84; text-transform: uppercase; padding-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .2em; }
+  .intro { display: grid; grid-template-columns: 1.7fr 1fr; gap: 3rem; padding-block: 3.5rem 5rem; }
+  .statement { font-size: clamp(2.25rem, 5vw, 4.25rem); font-stretch: 70%; font-weight: 750; line-height: 1.02; }
+  .who { display: grid; gap: 1rem; align-content: start; }
+  .who img { width: 8rem; aspect-ratio: 1; object-fit: cover; object-position: 50% 25%; filter: grayscale(1); }
+  h2 { font-size: clamp(2.5rem, 7vw, 5.5rem); font-stretch: 62%; font-weight: 900; text-transform: uppercase; line-height: .95; }
+  sup { font-size: .35em; }
+  .index { list-style: none; padding: 0; margin-top: 1.5rem; border-bottom: 2px solid var(--ink); }
+  .index li { border-top: 2px solid var(--ink); }
+  :global(.row) { display: grid; grid-template-columns: 5rem 1fr 13rem; gap: 1.5rem; align-items: start; padding: 1.25rem 0; text-decoration: none; }
+  :global(a.row:hover strong) { background: var(--signal); color: var(--on-signal); box-decoration-break: clone; }
+  :global(a.row:hover) { background: var(--tint); color: var(--ink); }
+  .year { font-weight: 700; }
+  .text strong { display: inline; font-size: clamp(1.6rem, 3.6vw, 2.75rem); font-stretch: 68%; font-weight: 800; line-height: 1.05; }
+  .text > span { display: block; max-width: 40rem; color: var(--muted); margin-top: .4rem; }
+  :global(.row) img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .big :global(.row) { grid-template-columns: 5rem 1fr 22rem; }
+  .big .text > span { color: var(--ink); font-size: 1.0625rem; }
+  .split { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; padding-top: 5rem; }
+  .split h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  .split ol, .split ul { list-style: none; padding: 0; margin: 0; }
+  .split li { display: flex; gap: 1.5rem; padding: .7rem 0; border-top: 1px solid var(--hair); font-size: 1.0625rem; }
+  .split li:first-child { border-top: 2px solid var(--ink); }
+  .when { min-width: 3.75rem; font-weight: 700; }
+  .tools li { font-size: clamp(1.25rem, 2.6vw, 2rem); font-stretch: 70%; font-weight: 650; }
+  footer { background: #111312; color: #fff; padding-block: 4rem; margin-top: 6rem; }
+  footer h2 { color: var(--signal); }
+  footer ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; margin-block: 1.5rem; font-size: clamp(1.5rem, 4vw, 2.5rem); font-stretch: 70%; font-weight: 750; }
+  @media (max-width: 760px) {
+    .intro, .split { grid-template-columns: 1fr; gap: 1.5rem; }
+    h1 { font-size: 28cqi; }
+    :global(.row), .big :global(.row) { grid-template-columns: 1fr; gap: .5rem; }
+    .noimg { display: none; }
+  }
+</style>

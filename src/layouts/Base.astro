@@ -1,0 +1,34 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/base.css';
+interface Props { title: string; description?: string; direction?: 'a' | 'b' | 'c' }
+const { title, description = 'Utkarsh Anand, robotics systems engineer.', direction } = Astro.props;
+const takes = [['a', 'A  Datasheet'], ['b', 'B  Field'], ['c', 'C  Index']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+    {direction && (
+      <nav class="takes" aria-label="Design directions (review only)">
+        {takes.map(([id, label]) => (
+          <a href={`/design/${id}/`} aria-current={id === direction ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    )}
+  </body>
+</html>
+<style>
+  .takes { position: fixed; left: 50%; bottom: .75rem; transform: translateX(-50%); display: flex; gap: 2px; background: #000; padding: 4px; z-index: 10; white-space: pre; box-shadow: 0 6px 24px rgb(0 0 0 / .3); }
+  .takes a { color: #fff; text-decoration: none; padding: .4rem .7rem; font-size: .8125rem; font-weight: 600; }
+  .takes a[aria-current] { background: var(--signal); color: #000; }
+  @media print { .takes { display: none; } }
+</style>

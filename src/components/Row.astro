@@ -1,0 +1,6 @@
+---
+interface Props { href?: string }
+const { href } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+<Tag class="row" href={href || undefined}><slot /></Tag>
