@@ -1,0 +1,75 @@
+---
+title: Power and a safe stop for a walking robot
+line: A battery pack, an emergency stop and the firmware that ties them together, for a heavy four-legged robot. This was my bachelor thesis.
+year: 2024
+org: Strider Robotics
+tier: lead
+order: 2
+cover: ../../../assets/img/quadruped-stand.jpg
+coverAlt: Four-legged robot with metal legs resting on a stand. A red button sits on top of its body
+bg: '#c9d6d3'
+fg: '#16211f'
+facts:
+  - { label: Where, value: 'Strider Robotics at ARTPARK, IISc Bengaluru' }
+  - { label: When, value: 'January to June 2024' }
+  - { label: My part, value: 'Emergency stop, battery pack and firmware' }
+  - { label: Built with, value: 'STM32, FreeRTOS, CAN bus, SolidWorks' }
+links:
+  - { label: Read the thesis, href: 'https://drive.google.com/file/d/1t88hy3gwzRSf944u6wM3BCv4MBd1ORGP/view' }
+---
+import Row from '../../../components/Row.astro';
+import StopDemo from '../../../components/StopDemo.astro';
+import field from '../../../assets/img/quadruped-field.jpg';
+import rigged from '../../../assets/img/quadruped-rig.jpg';
+import forest from '../../../assets/img/quadruped-forest.jpg';
+
+## The job
+
+Strider Robotics builds four-legged robots for work outdoors and in industry. When I joined as an intern, the robot needed a new battery system and a new way to stop it in an emergency. Those two things became my thesis.
+
+<Row items={[
+  { kind: 'youtube', id: 'okUB9jPh9Tw', title: 'Walking outdoors', by: 'Strider Robotics', length: '0:30' },
+  { kind: 'image', img: field, alt: 'Four-legged robot walking on a road beside a person in a red hoodie', caption: 'Out for a walk' },
+]} />
+
+## Stopping it
+
+There are two ways to stop the robot: a button on its body, and a radio remote for when you can’t or shouldn’t get close. Either one cuts the power to every motor.
+
+<StopDemo />
+
+I compared simple radio modules with Bluetooth and Wi-Fi, and chose 433 MHz radio. It gets through obstacles well, suffers less from interference and uses little power. It is slow, but a stop signal does not need much data.
+
+The first version was a small circuit board of its own, so the robot could be fitted with it quickly and testing could go on. The final version runs on the robot’s main safety board. There, checking for a stop has the highest priority of all the tasks.
+
+## Powering it
+
+I compared lithium polymer, lithium-ion and solid-state batteries on energy, peak current, charging time and lifespan. I measured what I safely could and took the rest from data sheets. Solid-state came out best for this robot.
+
+Then I designed the pack and built it: four batteries at 48 volts in an aluminium case, with a printed cover and a latch that locks it into the robot. In a high-current test the battery management system kept working normally while its board reached 67 °C.
+
+## How long will it walk?
+
+My first estimate used the power the robot draws while standing up and sitting down. It promised more than three hours.
+
+Walking is a different job. I took the torque and speed that the motors logged during a real walk and worked out the power again. It had almost tripled, from about 575 watts to about 1,650. That brought the estimate down to about 80 minutes. The real robot ran for about 90.
+
+<Row items={[
+  { kind: 'image', img: rigged, alt: 'Four-legged robot on an aluminium test frame', caption: 'On the test frame' },
+  { kind: 'image', img: forest, alt: 'Utkarsh kneeling beside a four-legged robot in a pine forest', caption: 'With the robot in the forest' },
+]} />
+
+## Tying it together
+
+The battery and the robot’s computer talk at different speeds, so the safety board sits between them and translates. I wrote all of its firmware on a real-time operating system. It handles the stop first, then the battery data, the sensors and the lights.
+
+## Who did what
+
+The emergency stop and the battery pack are my work, from design to assembly. Strider’s hardware team designed the safety board, and I wrote its firmware. AlgoFET, who make the battery management system, helped with testing it.
+
+## What was left to do
+
+- 90 minutes is not long enough. The runtime had to grow.
+- The power electronics needed to waste less energy before the robot could become a product.
+- The safety board was made for this one robot. A more general design could serve others.
+- I also designed a charging pad that the robot could walk onto by itself. It had not been built when the thesis ended.

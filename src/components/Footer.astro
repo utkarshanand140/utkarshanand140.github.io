@@ -1,11 +1,11 @@
 ---
-import { links } from '../data/profile';
+import { links, person } from '../data/profile';
 ---
 <footer id="contact">
   <h2>Building something that has to be safe? Write to me.</h2>
   <p class="mail"><a href={links[0].href}>{links[0].text}</a></p>
   <ul>{links.slice(1).map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-  <p class="uni">Utkarsh Anand, M.Sc. Robotic Systems Engineering, RWTH Aachen University</p>
+  <p class="uni">{person.study.degree}, {person.study.at}<br />{person.now.role}, <a class="mark" href={person.now.href}>{person.now.at}</a></p>
 </footer>
 
 <style>

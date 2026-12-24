@@ -18,6 +18,8 @@ p { text-wrap: pretty; }
 img, svg, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 3px; }
+/* The current employer, underlined wherever it is named in running text. */
+.mark { font-weight: 600; text-decoration-color: var(--coral); text-decoration-thickness: .1em; text-underline-offset: .16em; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: #fff; color: #000; padding: .5rem 1rem; z-index: 20; }

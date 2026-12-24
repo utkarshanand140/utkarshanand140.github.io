@@ -1,0 +1,7 @@
+---
+// Text with one name turned into an underlined link.
+interface Props { text: string; name: string; href: string }
+const { text, name, href } = Astro.props;
+const parts = text.split(name);
+---
+{parts.map((p, i) => <>{i > 0 && <a class="mark" href={href}>{name}</a>}{p}</>)}

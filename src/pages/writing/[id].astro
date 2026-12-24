@@ -6,7 +6,7 @@ import Footer from '../../components/Footer.astro';
 import { getWriting, day } from '../../data/collections';
 
 export async function getStaticPaths() {
-  return (await getWriting()).filter((e) => e.body?.trim()).map((e) => ({ params: { id: e.id }, props: { e } }));
+  return (await getWriting()).map((e) => ({ params: { id: e.id }, props: { e } }));
 }
 const { e } = Astro.props;
 const { Content } = await render(e);
@@ -16,7 +16,7 @@ const { Content } = await render(e);
   <main id="main">
     <header>
       <h1>{e.data.title}</h1>
-      <p>{day(e.data.date)}</p>
+      <p>{day(e.data.date)}{e.data.updated && `, updated ${day(e.data.updated)}`}</p>
     </header>
     <div class="prose"><Content /></div>
     <p class="back"><a href="/writing/">All writing</a></p>

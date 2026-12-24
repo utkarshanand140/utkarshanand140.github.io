@@ -4,13 +4,13 @@
 export const person = {
   name: 'Utkarsh Anand',
   role: 'Robotics engineer',
-  now: 'Robot Software Integration Intern, Synapticon',
+  now: { role: 'Robot Software Integration Intern', at: 'Synapticon', href: 'https://www.synapticon.com/en' },
   place: 'Germany',
-  study: { degree: 'M.Sc. Robotic Systems Engineering', at: 'RWTH Aachen University', note: 'A German University of Excellence and a member of TU9, the alliance of leading technical universities.' },
+  study: { degree: 'M.Sc. Robotic Systems Engineering', at: 'RWTH Aachen University' },
   statement: 'I work on robots that stay safe and reliable when something goes wrong.',
   intro: [
     'I trained as an electrical engineer and kept ending up next to robots: one inside a rocket, then a few that walk.',
-    'Now I am at RWTH Aachen University, doing my master’s in Robotic Systems Engineering, and I work on robot software at Synapticon. What interests me most right now is functional safety: making sure a robot does the right thing when a part of it fails.',
+    'Now I am doing my master’s in Robotic Systems Engineering at RWTH Aachen University, and an internship in robot software at Synapticon. What interests me most right now is functional safety: making sure a robot does the right thing when a part of it fails.',
   ],
   focus: ['Functional safety', 'Safe, reliable robots', 'More robotics projects'],
 };

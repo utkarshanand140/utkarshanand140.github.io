@@ -23,7 +23,7 @@ export const ratio = (m: Media) =>
   m.kind === 'image' ? m.img.width / m.img.height : m.kind === 'clip' ? m.width / m.height : 16 / 9;
 
 export interface Chapter {
-  id: string; stop: string; where: string; when: string; bg: string; fg: string;
+  id: string; stop: string; where: string; now?: boolean; when: string; bg: string; fg: string;
   title: string; org: string; orgHref: string; orgNote: string; role: string;
   text: string[]; points: { head: string; body: string }[];
   rows: Media[][]; links: { label: string; href: string }[];
@@ -64,11 +64,11 @@ export const chapters: Chapter[] = [
     role: 'Intern, then Associate Electrical Systems Engineer',
     text: [
       'I joined Strider for my bachelor thesis and stayed on for a year to lead the electronics team. A walking robot is hard on its hardware: every step pulls a burst of power, and every joint has to answer on time.',
-      'I also built the part you hope never to use: a radio emergency stop.',
+      'I also built the part you hope never to use: the emergency stop, with a button on the robot and a radio remote.',
     ],
     points: [
-      { head: 'Emergency stop', body: 'A safety-critical stop system that works by radio.' },
-      { head: 'Power', body: 'Battery management for the sudden loads of walking.' },
+      { head: 'Emergency stop', body: 'Either button cuts the power to every motor.' },
+      { head: 'Power', body: 'A battery pack that keeps it walking for about 90 minutes.' },
       { head: 'Firmware', body: 'Real-time software linking the robot’s subsystems over CAN.' },
     ],
     rows: [
@@ -81,12 +81,12 @@ export const chapters: Chapter[] = [
         { kind: 'image', img: rigged, alt: 'Four-legged robot on an aluminium test frame', caption: 'On the test frame' },
       ],
     ],
-    links: [{ label: 'Read my bachelor thesis', href: 'https://drive.google.com/file/d/1t88hy3gwzRSf944u6wM3BCv4MBd1ORGP/view' }],
+    links: [{ label: 'Read the full story', href: '/work/quadruped/' }, { label: 'Read my bachelor thesis', href: 'https://drive.google.com/file/d/1t88hy3gwzRSf944u6wM3BCv4MBd1ORGP/view' }],
   },
   {
     id: 'senses', stop: 'Senses', where: 'RWTH Aachen', when: '2025 to now', bg: '#7c2436', fg: '#ffeadd',
     title: 'Robots that know when they can’t see',
-    org: 'RWTH Aachen University', orgHref: 'https://www.rwth-aachen.de/', orgNote: 'A German University of Excellence and a member of TU9, the alliance of leading technical universities. I am studying here for an M.Sc. in Robotic Systems Engineering.',
+    org: 'RWTH Aachen University', orgHref: 'https://www.rwth-aachen.de/', orgNote: 'I am studying here for an M.Sc. in Robotic Systems Engineering.',
     role: 'Student project',
     text: [
       'A dirty sensor rarely announces itself. It keeps sending data, and the robot keeps believing it.',
@@ -112,12 +112,12 @@ export const chapters: Chapter[] = [
     links: [{ label: 'Read the full story', href: '/work/sensor-contamination/' }, { label: 'See the code and data', href: 'https://github.com/utkarshanand140/sensor-contamination-detection-ros2' }],
   },
   {
-    id: 'safety', stop: 'Safety', where: 'Synapticon', when: '2026 to now', bg: '#ff8a80', fg: '#2a1013',
+    id: 'safety', stop: 'Safety', where: 'Synapticon', now: true, when: 'November 2026 to now', bg: '#ff8a80', fg: '#2a1013',
     title: 'A stopped robot isn’t always a safe one',
     org: 'Synapticon', orgHref: 'https://www.synapticon.com/en/products/positron-safety-ai', orgNote: 'A company near Stuttgart that makes drives, actuators and safety systems for robots.',
-    role: 'Robot Software Integration Intern',
+    role: 'My current internship: Robot Software Integration',
     text: [
-      'At Strider I worked on an emergency stop. The usual kind cuts the power, but do that to a humanoid and it loses its balance and falls, perhaps onto someone.',
+      'The emergency stop I built at Strider cut the power to every motor. Do that to a humanoid and it loses its balance and falls, perhaps onto someone.',
       'Synapticon’s Positron Safety AI takes another route: keep the robot in control while it reacts to a fault. I work on software integration in that team.',
     ],
     points: [

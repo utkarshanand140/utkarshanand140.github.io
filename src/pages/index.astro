@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Trail from '../components/Trail.astro';
+import Marked from '../components/Marked.astro';
 import Row from '../components/Row.astro';
 import Footer from '../components/Footer.astro';
 import { getWork, workHref, getWriting, writingHref } from '../data/collections';
@@ -22,13 +23,13 @@ const years = (h: { from: string; to: string }) => [...new Set([h.from.slice(0, 
       <h1>Utkarsh Anand</h1>
       <p class="uni">{person.study.degree}<b>{person.study.at}</b></p>
       <p>{person.statement}</p>
-      <p class="now"><a href="#safety">What I’m working on now</a></p>
+      <p class="now">Now: {person.now.role} at <a class="mark" href="#safety">{person.now.at}</a></p>
     </div>
     <Image src={forest} alt="Utkarsh kneeling beside a four-legged robot in a pine forest" widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 56vw" loading="eager" fetchpriority="high" />
   </header>
 
   <main id="main">
-    <section class="intro">{person.intro.map((p) => <p>{p}</p>)}</section>
+    <section class="intro">{person.intro.map((p) => <p><Marked text={p} name={person.now.at} href={person.now.href} /></p>)}</section>
 
     <div class="journey">
       <Trail />
@@ -57,7 +58,7 @@ const years = (h: { from: string; to: string }) => [...new Set([h.from.slice(0, 
 
     <section class="study" aria-labelledby="study-h">
       <h2 id="study-h">Study</h2>
-      <div>{education.map((e, i) => <div><h3>{e.school}</h3><p>{e.degree}<br />{e.years}</p>{i === 0 && <p>{person.study.note}</p>}</div>)}</div>
+      <div>{education.map((e) => <div><h3>{e.school}</h3><p>{e.degree}<br />{e.years}</p></div>)}</div>
     </section>
 
     <section class="list" id="work">
@@ -103,7 +104,8 @@ const years = (h: { from: string; to: string }) => [...new Set([h.from.slice(0, 
   .copy > p { font-size: clamp(1.15rem, 1.8vw, 1.65rem); line-height: 1.35; max-width: 24em; margin-top: 1.5rem; }
   .copy > .uni { margin-top: 1.4rem; line-height: 1.15; }
   .uni b { display: block; font-size: clamp(1.55rem, 2.9vw, 2.9rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; padding-top: .2rem; }
-  .copy > .now { font-size: 1.125rem; font-weight: 600; }
+  .copy > .now { font-size: clamp(1.1rem, 1.35vw, 1.3rem); }
+  .intro .mark { text-decoration-color: var(--berry); }
 
   .intro { padding: clamp(4rem, 9vw, 8rem) var(--edge); max-width: 70rem; display: grid; gap: 1.2em; font-size: clamp(1.5rem, 3vw, 2.6rem); line-height: 1.2; letter-spacing: -.025em; }
 
@@ -127,9 +129,8 @@ const years = (h: { from: string; to: string }) => [...new Set([h.from.slice(0, 
   .study { padding: clamp(3.5rem, 7vw, 6rem) var(--edge) 0; }
   .study > * { max-width: 72rem; margin-inline: auto; }
   .study h2 { font-size: clamp(2.2rem, 4.5vw, 4rem); color: var(--berry); margin-bottom: 2rem; }
-  .study > div { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2.5rem 4rem; align-items: start; }
+  .study > div { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; align-items: start; }
   .study h3 { font-size: clamp(1.7rem, 2.6vw, 2.3rem); letter-spacing: -.035em; line-height: 1.05; }
-  .study > div > :first-child h3 { font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: .95; letter-spacing: -.05em; }
   .study p { padding-top: .8rem; max-width: 30em; }
 
   .list { padding: clamp(3.5rem, 7vw, 6rem) var(--edge) 0; }

@@ -5,5 +5,5 @@ export const getWriting = async () => (await getCollection('writing', ({ data })
 
 // A project with a page links to it; otherwise to its first link.
 export const workHref = (e: Awaited<ReturnType<typeof getWork>>[number]) => (e.body?.trim() ? `/work/${e.id}/` : e.data.links[0]?.href);
-export const writingHref = (e: Awaited<ReturnType<typeof getWriting>>[number]) => (e.body?.trim() ? `/writing/${e.id}/` : e.data.elsewhere);
+export const writingHref = (e: { id: string }) => `/writing/${e.id}/`;
 export const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

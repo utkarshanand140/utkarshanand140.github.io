@@ -51,10 +51,11 @@ const d = e.data;
   .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); column-gap: clamp(1.5rem, 4vw, 4rem); max-width: 72rem; margin: auto; width: calc(100% - 2 * var(--edge)); padding: clamp(1rem, 3vw, 3rem) 0 clamp(3rem, 6vw, 5rem); }
   .story > :global(*) { grid-column: 2; margin-bottom: 1.1rem; }
   .story > :global(h2) { grid-column: 1; font-size: clamp(1.9rem, 3.2vw, 2.9rem); color: var(--berry); margin-top: clamp(2.5rem, 5vw, 4.5rem); grid-row: span 1; }
+  .story > :global(h2:has(+ p + p)) { grid-row: span 2; } /* a two-line heading must not push the paragraphs apart */
   .story > :global(h2 + *) { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
   .story > :global(p), .story > :global(ul) { font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.5; max-width: 36em; }
   .story > :global(ul) { list-style: disc; padding-left: 1.2em; display: grid; gap: .5em; }
-  .story > :global(.row), .story > :global(.verdict) { grid-column: 1 / -1; margin-block: 1.25rem 1.75rem; }
+  .story > :global(.row), .story > :global(.verdict), .story > :global(.stop) { grid-column: 1 / -1; margin-block: 1.25rem 1.75rem; }
 
   .after { padding: 0 var(--edge) clamp(4rem, 8vw, 7rem); max-width: calc(72rem + 2 * var(--edge)); margin: auto; }
   .after p:first-child { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-weight: 600; }
@@ -66,6 +67,7 @@ const d = e.data;
     .in { grid-template-columns: 1fr; }
     .story { grid-template-columns: minmax(0, 1fr); }
     .story > :global(*), .story > :global(h2) { grid-column: 1; }
+    .story > :global(h2) { grid-row: auto !important; }
     .story > :global(h2 + *) { margin-top: 0; }
   }
 </style>

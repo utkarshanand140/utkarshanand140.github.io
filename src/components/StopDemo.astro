@@ -1,0 +1,68 @@
+---
+// Drawing of the emergency stop: either button takes the power away and the robot sinks down.
+// Without JavaScript the buttons are hidden and the text still explains the idea.
+import Dog from './Dog.astro';
+---
+<div class="stop" data-on="true">
+  <div class="stage"><Dog /><div class="ground"></div></div>
+  <div class="panel">
+    <p aria-live="polite"><b data-name>Walking</b><span data-why>Two ways to stop it. Either one is enough.</span></p>
+    <div class="buttons" hidden>
+      <button type="button" data-stop="button on the robot">Press the robot’s button</button>
+      <button type="button" data-stop="radio remote">Press the remote</button>
+      <button type="button" data-reset hidden>Start again</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .stop { background: var(--pine); color: var(--moss); padding: clamp(1.25rem, 4vw, 3rem); display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem clamp(1.5rem, 5vw, 4rem); align-items: end; }
+  .stage { overflow: hidden; }
+  .stage :global(.dog) { width: min(100%, 26rem); margin: auto; position: relative; }
+  .ground { height: 5px; margin-top: -.6rem; background: repeating-linear-gradient(90deg, #8aa394 0 70px, transparent 70px 90px); background-position-x: var(--x, 0); }
+  p b { display: block; font-size: clamp(2.4rem, 6vw, 4.5rem); letter-spacing: -.04em; line-height: 1.05; font-weight: 600; color: #46c86a; }
+  .stop[data-on='false'] p b { color: #ff7a6e; }
+  p { font-size: clamp(1.1rem, 1.8vw, 1.4rem); line-height: 1.35; min-height: 9.6rem; }
+  .buttons { display: grid; gap: .75rem; justify-items: start; min-height: 7.6rem; align-content: start; }
+  .buttons[hidden] { display: none; }
+  button { font: inherit; font-weight: 600; border: 0; padding: .8rem 1.2rem; background: #ff5a4d; color: #1a0c0b; cursor: pointer; text-align: left; }
+  button:hover { background: #fff; }
+  [data-reset] { background: var(--moss); }
+  @media (max-width: 640px) { .stop { grid-template-columns: 1fr; } p { min-height: 6.5rem; } }
+</style>
+
+<script>
+  import { pose } from '../lib/dog';
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('.stop').forEach((el) => {
+    const get = <T extends Element>(s: string) => el.querySelector<T>(s)!;
+    const dog = get<SVGElement>('.dog'), ground = get<HTMLElement>('.ground');
+    const stops = [...el.querySelectorAll<HTMLButtonElement>('[data-stop]')], reset = get<HTMLButtonElement>('[data-reset]');
+    let t = 0.12, down = 0, on = true, seen = false, last = 0, running = false;
+    function frame(now: number) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (on) { t += dt * 1.1; down = Math.max(0, down - dt * 2.5); } else down = Math.min(1, down + dt * 3.2);
+      draw();
+      running = seen && !still.matches && (on || down < 1);
+      if (running) requestAnimationFrame(frame);
+    }
+    function draw() { pose(dog, t, down * down); ground.style.setProperty('--x', `${-t * 150}px`); }
+    function go() {
+      if (still.matches) { down = on ? 0 : 1; draw(); }
+      else if (!running && seen) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+    }
+    function set(next: boolean, by = '') {
+      on = next;
+      el.dataset.on = String(on);
+      get('[data-name]').textContent = on ? 'Walking' : 'Stopped';
+      get('[data-why]').textContent = on ? 'Two ways to stop it. Either one is enough.' : `The ${by} cut the power to every motor.`;
+      stops.forEach((b) => (b.hidden = !on));
+      reset.hidden = on;
+      go();
+    }
+    get<HTMLElement>('.buttons').hidden = false;
+    stops.forEach((b) => b.addEventListener('click', () => { set(false, b.dataset.stop); reset.focus({ preventScroll: true }); }));
+    reset.addEventListener('click', () => { set(true); stops[0].focus({ preventScroll: true }); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(el);
+  });
+</script>

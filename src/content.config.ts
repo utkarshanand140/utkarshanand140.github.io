@@ -33,7 +33,6 @@ const writing = defineCollection({
     summary: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
-    elsewhere: z.string().optional(), // address of an article that has not moved here yet
     draft: z.boolean().default(false),
   }),
 });
