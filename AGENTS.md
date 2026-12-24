@@ -9,6 +9,7 @@ This repo will be public. Never put private details (phone numbers, keys, privat
 - **Next:** round 2 (visual system page), round 3 (all page designs), then content, writing migration, project generator, finishing, launch.
 - **Not yet done:** no GitHub repo, not deployed, no deploy workflow. The old site is still live.
 - **Old site fix:** branch `remove-template-demo-pages` in the old repo's local clone (`../personal-website`) removes template demo pages, including an awards list that belongs to someone else. Committed, not pushed. Push only with the owner's OK.
+- **Also found:** the old blog site serves a placeholder "Lorem ipsum" CV at `utkarsh-blogs.netlify.app/uploads/resume.pdf`. It goes away when that site becomes a redirect.
 
 ## 2. What this is
 A from-scratch replacement for a Hugo academic-template site (`utkarshanand140/personal-website`, on Netlify).
