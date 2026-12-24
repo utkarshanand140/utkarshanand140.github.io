@@ -1,14 +1,14 @@
 # Handover: personal website of Utkarsh Anand
 
 **Every session: read this file first. Before you finish, update "Current state" and add to "Session log".**
-This repo will be public. Never put private details (phone numbers, keys, private documents) in it.
+This repo is public. Never put private details (phone numbers, keys, private documents) in it.
 
 ## 1. Current state
-- **Phase:** built and checked, ready to launch. Front page, work index, both case studies, writing index, all four articles and 404 are built with real content.
-- **Waiting on the owner:** final design approval, and corrections to the draft copy.
-- **Next:** launch, only on the owner's go, one step at a time: remove the `noindex` line in `Base.astro`, add the deploy workflow, create the public repo, push, turn on Pages, check the live site. Then run Lighthouse (pagespeed.web.dev) on the live address. After that, turn the old sites into redirects.
+- **Phase:** live since 2026-12-24 at https://utkarshanand140.github.io (public repo of the same name).
+- **Waiting on the owner:** corrections to the draft copy, and the open facts in section 6.
+- **Next:** turn the two old Netlify sites into redirects and update the links on the GitHub profile, only on the owner's go.
 - **Needed from the owner:** new CV PDF.
-- **Not yet done:** no GitHub repo, not deployed, no deploy workflow. The old site is still live.
+- **Publishing:** every push to `main` checks, builds and publishes (`.github/workflows/deploy.yml`). A failed check leaves the live site as it was. So push only what the owner has approved.
 - **Old site fix:** done on 2026-12-24. Template demo pages and another person's awards list were removed from the old repo, pushed, and confirmed gone (404) on the live site.
 - **Also found:** the old blog site serves a placeholder "Lorem ipsum" CV at `utkarsh-blogs.netlify.app/uploads/resume.pdf`. It goes away when that site becomes a redirect.
 
@@ -100,3 +100,4 @@ npm run build    # type check, then static build into dist/
 - **2026-12-24:** Wrote the quadruped case study from the public thesis, with a small stop demo. Moved the other three articles in, fixed errors, dropped images without clear rights and a link to a private company repository. Removed the TU9 line, made RWTH quieter, underlined Synapticon. Checked at 1280, 768 and 375 px and all links. Not tested: reduced motion, no JavaScript, Lighthouse.
 - **2026-12-24:** Built the project template and generator. New large projects now reach the front page, drafts show in the preview, and unfinished projects stop the build. Tested with eight trial projects (one to six large ones, three widths, wrong input), then removed them.
 - **2026-12-24:** Added the print layout, link previews, article feed and README. Checked in Firefox and the built-in Chromium: printed PDFs, reduced motion, no JavaScript, keyboard focus, contrast, headings, touch targets, overflow at 375, 768 and 1280 px. First load of the front page is 433 KB. Lighthouse needs Chrome, which is not installed, so it is left for after launch. `.nvmrc` named a Node version too old for Astro; now 22.24.0.
+- **2026-12-24:** Launched with the owner's go. Scanned all files and history for private details first. The first deploy was refused because Pages was turned on before `main` existed and only allowed `master`; corrected to `main`. All live files match the local build. Lighthouse on mobile, front page: 99 performance, 100 accessibility, 100 best practices, 100 search.
