@@ -1,34 +1,19 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import LeadProject from '../../components/LeadProject.astro';
 import { getWork, workHref } from '../../data/collections';
 import { boards } from '../../data/profile';
 const all = await getWork();
 const lead = all.filter((e) => e.data.tier === 'lead');
-const rest = all.filter((e) => e.data.tier === 'standard');
+const rest = all.filter((e) => e.data.tier !== 'lead');
 ---
 <Base title="Work | Utkarsh Anand" description="Robotics projects by Utkarsh Anand: sensor contamination detection, quadruped power and safety, a robot inside a rocket.">
   <Header />
   <main id="main">
     <h1>Work</h1>
-    {lead.map((e) => (
-      <article style={`--bg:${e.data.bg};--fg:${e.data.fg};--r:${e.data.cover!.width / e.data.cover!.height}`}>
-        <div class="in">
-          <div class="text">
-            <p class="org">{e.data.org}, {e.data.year}{e.data.status === 'in-progress' && ', in progress'}</p>
-            <h2><a href={workHref(e)}>{e.data.title}</a></h2>
-            <p class="line">{e.data.line}</p>
-            <p class="links">
-              {e.body?.trim() && <a href={workHref(e)}>Read the full story</a>}
-              {e.data.links.map((l) => <a href={l.href}>{l.label}</a>)}
-            </p>
-          </div>
-          <Image src={e.data.cover!} alt={e.data.coverAlt!} widths={[480, 800, 1200]} sizes="(max-width: 700px) 92vw, 45vw" />
-        </div>
-      </article>
-    ))}
+    {lead.map((e) => <LeadProject e={e} />)}
     <section class="rest" aria-labelledby="rest-h">
       <h2 id="rest-h">Smaller things</h2>
       <ul>{rest.map((e) => <li><h3><a href={workHref(e)}>{e.data.title}</a></h3><p>{e.data.line}</p><span>{e.data.year}</span></li>)}</ul>
@@ -40,17 +25,6 @@ const rest = all.filter((e) => e.data.tier === 'standard');
 
 <style>
   h1 { font-size: clamp(4rem, 15vw, 13rem); color: var(--berry); padding: clamp(1.5rem, 4vw, 4rem) var(--edge) clamp(2rem, 4vw, 4rem); line-height: .85; letter-spacing: -.06em; }
-  article { background: var(--bg); color: var(--fg); padding: clamp(2.5rem, 5vw, 5rem) var(--edge); }
-  .in { max-width: 72rem; margin: auto; display: grid; grid-template-columns: 1fr minmax(0, min(46%, calc(var(--r) * 76svh))); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; }
-  article:nth-of-type(even) .in { grid-template-columns: minmax(0, min(46%, calc(var(--r) * 76svh))) 1fr; }
-  article:nth-of-type(even) .text { order: 2; }
-  .in > :global(img) { width: 100%; }
-  article h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); padding: .6rem 0 1.25rem; }
-  article h2 a { text-decoration: none; }
-  article h2 a:hover { text-decoration: underline; text-decoration-thickness: 4px; }
-  .org { font-weight: 600; }
-  .line { font-size: clamp(1.2rem, 1.9vw, 1.5rem); line-height: 1.4; max-width: 28em; }
-  .links { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-weight: 600; padding-top: 1.75rem; }
   .rest { padding: clamp(3.5rem, 7vw, 6rem) var(--edge) clamp(4rem, 8vw, 7rem); }
   .rest > * { max-width: 72rem; margin-inline: auto; }
   .rest h2 { font-size: clamp(2.2rem, 4.5vw, 4rem); color: var(--berry); margin-bottom: 2rem; }
@@ -58,5 +32,4 @@ const rest = all.filter((e) => e.data.tier === 'standard');
   .rest li p { margin-top: .3rem; }
   .rest span { color: #55685a; }
   .aside { padding-top: 2.5rem; }
-  @media (max-width: 700px) { .in, article:nth-of-type(even) .in { grid-template-columns: 1fr; } article:nth-of-type(even) .text { order: 0; } }
 </style>

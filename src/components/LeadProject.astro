@@ -1,0 +1,37 @@
+---
+// A large project: coloured band, text and cover photo. Every second one in a list is mirrored.
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { workHref, workMeta } from '../data/collections';
+interface Props { e: CollectionEntry<'work'> }
+const { e } = Astro.props;
+---
+<article style={`--bg:${e.data.bg};--fg:${e.data.fg};--r:${e.data.cover!.width / e.data.cover!.height}`}>
+  <div class="in">
+    <div class="text">
+      <p class="org">{workMeta(e)}</p>
+      <h2><a href={workHref(e)}>{e.data.title}</a></h2>
+      <p class="line">{e.data.line}</p>
+      <p class="links">
+        {e.body?.trim() && <a href={workHref(e)}>Read the full story</a>}
+        {e.data.links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </p>
+    </div>
+    <Image src={e.data.cover!} alt={e.data.coverAlt!} widths={[480, 800, 1200]} sizes="(max-width: 700px) 92vw, 45vw" />
+  </div>
+</article>
+
+<style>
+  article { background: var(--bg); color: var(--fg); padding: clamp(2.5rem, 5vw, 5rem) var(--edge); }
+  .in { max-width: 72rem; margin: auto; display: grid; grid-template-columns: 1fr minmax(0, min(46%, calc(var(--r) * 76svh))); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; }
+  article:nth-of-type(even) .in { grid-template-columns: minmax(0, min(46%, calc(var(--r) * 76svh))) 1fr; }
+  article:nth-of-type(even) .text { order: 2; }
+  .in > :global(img) { width: 100%; }
+  article h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); padding: .6rem 0 1.25rem; }
+  article h2 a { text-decoration: none; }
+  article h2 a:hover { text-decoration: underline; text-decoration-thickness: 4px; }
+  .org { font-weight: 600; }
+  .line { font-size: clamp(1.2rem, 1.9vw, 1.5rem); line-height: 1.4; max-width: 28em; }
+  .links { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-weight: 600; padding-top: 1.75rem; }
+  @media (max-width: 700px) { .in, article:nth-of-type(even) .in { grid-template-columns: 1fr; } article:nth-of-type(even) .text { order: 0; } }
+</style>

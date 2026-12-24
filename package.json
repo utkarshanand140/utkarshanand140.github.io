@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "new:project": "node scripts/new-project.mjs",
     "check": "astro check",
     "build": "astro check && astro build",
     "preview": "astro preview"

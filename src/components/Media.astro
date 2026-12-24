@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import { ratio, type Media } from '../data/journey';
 interface Props { item: Media; alone: boolean }
 const { item, alone } = Astro.props;
+if (item.kind === 'image' && !item.alt?.trim()) throw new Error(`The photo ${item.img?.src} on ${Astro.url.pathname} needs an "alt" text that says what it shows.`);
 ---
 <figure class:list={[item.kind, { alone }]} style={`--r:${ratio(item).toFixed(4)}`}>
   {item.kind === 'image' && <Image src={item.img} alt={item.alt} widths={[480, 800, 1200]} sizes={alone ? '(max-width: 800px) 92vw, 1100px' : '(max-width: 640px) 92vw, 46vw'} />}

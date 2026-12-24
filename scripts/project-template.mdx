@@ -1,0 +1,48 @@
+---
+title: {{title}}
+line: "TODO: one plain sentence saying what it is and what it does"
+year: {{year}}
+# org: Where you did it (delete this line for a personal project)
+tier: {{tier}} # lead: large, with a photo. standard: a short entry. archive: only on the Work page
+order: {{order}} # the highest number comes first
+status: in-progress # or: complete
+draft: true # only you can see it. Delete this line to publish
+{{cover}}
+bg: '{{bg}}'
+fg: '{{fg}}'
+facts:
+  - { label: When, value: "TODO: month and year, from and to" }
+  - { label: My part, value: "TODO: what you did yourself" }
+  - { label: Built with, value: "TODO: the main hardware and software" }
+links: [] # like this: [{ label: See the code, href: 'https://…' }]
+---
+import Row from '../../../components/Row.astro';
+
+{/* Every TODO must be replaced or deleted before this can be published. Delete any section you don't need.
+    Photos: put them in this folder, add a line like   import rig from './rig.jpg';   under the first import, then write
+    <Row items={[{ kind: 'image', img: rig, alt: 'What the photo shows', caption: 'A short caption' }]} />
+    Two or three items in one Row sit side by side. For YouTube videos see src/content/work/quadruped/index.mdx */}
+
+## The problem
+
+TODO: What goes wrong without this, and for whom? Two or three sentences.
+
+## What had to be true
+
+TODO: The limits you worked within, such as weight, cost, time, safety or the hardware you had.
+
+## What I did
+
+TODO: The main steps and the decisions behind them. Why this way and not another?
+
+## What happened
+
+TODO: The result, with numbers you measured and how you measured them. A plot or a clip helps here.
+
+## What it can't do yet
+
+TODO: Known limits and what you would do next. Be honest, engineers look for this.
+
+## Who did what
+
+TODO: Name your teammates and what was theirs. Delete this section if you worked alone.

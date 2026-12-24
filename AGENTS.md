@@ -4,9 +4,9 @@
 This repo will be public. Never put private details (phone numbers, keys, private documents) in it.
 
 ## 1. Current state
-- **Phase:** content is in. Front page, work index, both case studies, writing index, all four articles and 404 are built with real content.
+- **Phase:** content is in, and the project generator works. Front page, work index, both case studies, writing index, all four articles and 404 are built with real content.
 - **Waiting on the owner:** approval of these pages, and corrections to their draft copy.
-- **Next:** project template and generator, print layout and link-preview image, launch, old sites as redirects.
+- **Next:** print layout and link-preview image, launch, old sites as redirects.
 - **Needed from the owner:** new CV PDF.
 - **Not yet done:** no GitHub repo, not deployed, no deploy workflow. The old site is still live.
 - **Old site fix:** done on 2026-12-24. Template demo pages and another person's awards list were removed from the old repo, pushed, and confirmed gone (404) on the live site.
@@ -56,7 +56,12 @@ npm run build    # type check, then static build into dist/
 - Short local clips: `public/media/`, 540 px wide MP4, no sound, with a JPG cover.
 - If the preview returns 404 for new pages after files were deleted, restart the dev server.
 - Shared facts: `src/data/profile.ts`.
-- **Add a project:** make `src/content/work/<slug>/index.md` (or `.mdx` to use components). Fields are in `src/content.config.ts`. With text below the fields it gets its own page; without text it is only listed and links to its first link. `tier: lead` shows it large and needs a cover photo.
+- **Add a project:** `npm run new:project "Name" path/to/photo.jpg`. The photo is optional; it is resized and its metadata removed. This makes `src/content/work/<slug>/` from `scripts/project-template.mdx` as a draft. Replace every TODO, then delete the `draft: true` line.
+  - Drafts show only in the local preview. The build stops if a published project still says TODO, or if a field, cover photo or image description is missing.
+  - `tier: lead` is large and also appears on the front page after the journey, unless a chapter in `journey.ts` already covers it (`work:`). `standard` is a short entry. `archive` is only on the Work page.
+  - `order`: the highest number comes first. The generator gives a new project the top number.
+  - A project without text below its fields has no page of its own; it links to its first link. All fields are in `src/content.config.ts`.
+  - To remove a project, delete its folder and restart the preview.
 - **Add an article:** make `src/content/writing/<slug>/index.md`. Images credited to "Google Search" in the old blog were left out on purpose.
 - Case study components: `Row.astro` (photos, clips, videos) and `Verdict.astro` (the try-it panel; it repeats the rules of `contamination_monitor_node.py`, so change both together). `StopDemo.astro` is the emergency stop drawing. It and the chapter bar share the robot in `Dog.astro` and `src/lib/dog.ts`.
 - Formulas: `$...$` and `$$...$$` become MathML at build time through a small plugin in `astro.config.mjs`.
@@ -90,3 +95,4 @@ npm run build    # type check, then static build into dist/
 - **2026-12-24:** Owner chose Outdoors with the walking robot. Built the real front page: four chapters, uncropped photos, company videos, clips from the contamination project. Removed the three design takes (commit 34a5ac1 has them). Not tested: reduced motion, no JavaScript, keyboard only, Lighthouse.
 - **2026-12-24:** Built the work index, contamination case study, writing index, one article (RL 01, spelling fixed and one swapped term corrected) and the 404 page. Made RWTH Aachen prominent. Updated Astro to 7.5.3 and added MDX and KaTeX. Checked at 1280, 768 and 375 px, all links, and the panel by keyboard. Not tested: reduced motion, no JavaScript, Lighthouse.
 - **2026-12-24:** Wrote the quadruped case study from the public thesis, with a small stop demo. Moved the other three articles in, fixed errors, dropped images without clear rights and a link to a private company repository. Removed the TU9 line, made RWTH quieter, underlined Synapticon. Checked at 1280, 768 and 375 px and all links. Not tested: reduced motion, no JavaScript, Lighthouse.
+- **2026-12-24:** Built the project template and generator. New large projects now reach the front page, drafts show in the preview, and unfinished projects stop the build. Tested with eight trial projects (one to six large ones, three widths, wrong input), then removed them.

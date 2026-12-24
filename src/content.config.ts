@@ -13,8 +13,8 @@ const work = defineCollection({
       line: z.string(), // one sentence, shown in lists and under the title
       year: z.number(),
       org: z.string().optional(),
-      tier: z.enum(['lead', 'standard']), // lead: large with a photo. standard: a short entry
-      order: z.number(),
+      tier: z.enum(['lead', 'standard', 'archive']), // lead: large with a photo. standard: a short entry. archive: only on /work/
+      order: z.number(), // highest first
       status: z.enum(['in-progress', 'complete']).default('complete'),
       draft: z.boolean().default(false),
       cover: image().optional(),
@@ -23,7 +23,7 @@ const work = defineCollection({
       fg: z.string().default('#eef1e8'),
       facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
       links: z.array(link).default([]),
-    }).refine((d) => d.tier !== 'lead' || (d.cover && d.coverAlt), 'A lead project needs a cover and a coverAlt'),
+    }).refine((d) => (d.tier !== 'lead' || d.cover) && (!d.cover || d.coverAlt?.trim()), 'A lead project needs a cover photo, and every cover needs a coverAlt that says what it shows'),
 });
 
 const writing = defineCollection({

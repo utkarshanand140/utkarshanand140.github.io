@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import { getWork, workHref } from '../../data/collections';
+import { getWork, workHref, workMeta } from '../../data/collections';
 
 export async function getStaticPaths() {
   const all = await getWork();
@@ -19,7 +19,7 @@ const d = e.data;
     <Header />
     <div class="in">
       <div class="text">
-        <p class="org">{d.org}, {d.year}</p>
+        <p class="org">{workMeta(e)}</p>
         <h1>{d.title}</h1>
         <p class="line">{d.line}</p>
       </div>
@@ -30,7 +30,7 @@ const d = e.data;
   <main id="main" class="story"><Content /></main>
   <nav class="after" aria-label="More">
     <p>{d.links.map((l) => <a href={l.href}>{l.label}</a>)}<a href="/work/">All work</a></p>
-    <p class="next"><span>Next</span><a href={workHref(next)}>{next.data.title}</a></p>
+    {next !== e && workHref(next) && <p class="next"><span>Next</span><a href={workHref(next)}>{next.data.title}</a></p>}
   </nav>
   <Footer />
 </Base>

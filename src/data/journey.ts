@@ -24,6 +24,7 @@ export const ratio = (m: Media) =>
 
 export interface Chapter {
   id: string; stop: string; where: string; now?: boolean; when: string; bg: string; fg: string;
+  work?: string; // folder in src/content/work this chapter already tells about
   title: string; org: string; orgHref: string; orgNote: string; role: string;
   text: string[]; points: { head: string; body: string }[];
   rows: Media[][]; links: { label: string; href: string }[];
@@ -31,7 +32,7 @@ export interface Chapter {
 
 export const chapters: Chapter[] = [
   {
-    id: 'rockets', stop: 'Rockets', where: 'thrustMIT', when: '2021 to 2023', bg: '#1d5fa8', fg: '#f3f7fb',
+    id: 'rockets', work: 'stewie', stop: 'Rockets', where: 'thrustMIT', when: '2021 to 2023', bg: '#1d5fa8', fg: '#f3f7fb',
     title: 'First, rockets',
     org: 'thrustMIT', orgHref: 'https://www.thrustmit.in/', orgNote: 'The student rocketry team at Manipal Institute of Technology.',
     role: 'Head of Payload, Launch Operations Lead',
@@ -58,7 +59,7 @@ export const chapters: Chapter[] = [
     links: [{ label: 'Read the STEWIE paper', href: 'https://arxiv.org/abs/2411.04046' }, { label: 'See the code', href: 'https://github.com/utkarshanand140/Stewie-Robot' }],
   },
   {
-    id: 'legs', stop: 'Legs', where: 'Strider Robotics', when: '2024 to 2025', bg: '#c9d6d3', fg: '#16211f',
+    id: 'legs', work: 'quadruped', stop: 'Legs', where: 'Strider Robotics', when: '2024 to 2025', bg: '#c9d6d3', fg: '#16211f',
     title: 'Then, legs',
     org: 'Strider Robotics', orgHref: 'https://www.strider-robotics.in/', orgNote: 'A spin-off from the Indian Institute of Science in Bengaluru, building four-legged robots for industrial inspection.',
     role: 'Intern, then Associate Electrical Systems Engineer',
@@ -84,7 +85,7 @@ export const chapters: Chapter[] = [
     links: [{ label: 'Read the full story', href: '/work/quadruped/' }, { label: 'Read my bachelor thesis', href: 'https://drive.google.com/file/d/1t88hy3gwzRSf944u6wM3BCv4MBd1ORGP/view' }],
   },
   {
-    id: 'senses', stop: 'Senses', where: 'RWTH Aachen', when: '2025 to now', bg: '#7c2436', fg: '#ffeadd',
+    id: 'senses', work: 'sensor-contamination', stop: 'Senses', where: 'RWTH Aachen', when: '2025 to now', bg: '#7c2436', fg: '#ffeadd',
     title: 'Robots that know when they can’t see',
     org: 'RWTH Aachen University', orgHref: 'https://www.rwth-aachen.de/', orgNote: 'I am studying here for an M.Sc. in Robotic Systems Engineering.',
     role: 'Student project',

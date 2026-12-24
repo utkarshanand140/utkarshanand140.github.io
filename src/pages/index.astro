@@ -4,13 +4,16 @@ import Base from '../layouts/Base.astro';
 import Trail from '../components/Trail.astro';
 import Marked from '../components/Marked.astro';
 import Row from '../components/Row.astro';
+import LeadProject from '../components/LeadProject.astro';
 import Footer from '../components/Footer.astro';
 import { getWork, workHref, getWriting, writingHref } from '../data/collections';
 import { person, history, publications, patents, education, awards } from '../data/profile';
 import { chapters } from '../data/journey';
 import forest from '../assets/img/quadruped-forest.jpg';
 
-const more = (await getWork()).filter((e) => e.data.tier === 'standard');
+const work = await getWork();
+const fresh = work.filter((e) => e.data.tier === 'lead' && !chapters.some((c) => c.work === e.id)); // large projects the journey doesn’t cover
+const more = work.filter((e) => e.data.tier === 'standard');
 const writing = await getWriting();
 const told = ['Synapticon', 'Strider', 'thrustMIT'];
 const others = history.filter((h) => !told.some((t) => h.org.startsWith(t)));
@@ -50,6 +53,8 @@ const years = (h: { from: string; to: string }) => [...new Set([h.from.slice(0, 
         </section>
       ))}
     </div>
+
+    {fresh.length > 0 && <div class="fresh">{fresh.map((e) => <LeadProject e={e} />)}</div>}
 
     <section class="focus" aria-labelledby="focus-h">
       <h2 id="focus-h">Where I’m heading</h2>
