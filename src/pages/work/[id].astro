@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getWork, workHref } from '../../data/collections';
+
+export async function getStaticPaths() {
+  const all = await getWork();
+  return all.filter((e) => e.body?.trim()).map((e) => ({ params: { id: e.id }, props: { e, next: all[(all.indexOf(e) + 1) % all.length] } }));
+}
+const { e, next } = Astro.props;
+const { Content } = await render(e);
+const d = e.data;
+---
+<Base title={`${d.title} | Utkarsh Anand`} description={d.line}>
+  <div class="lead" style={`--bg:${d.bg};--fg:${d.fg};--bar:${d.bg};--on-bar:${d.fg};--r:${d.cover ? d.cover.width / d.cover.height : 1}`}>
+    <Header />
+    <div class="in">
+      <div class="text">
+        <p class="org">{d.org}, {d.year}</p>
+        <h1>{d.title}</h1>
+        <p class="line">{d.line}</p>
+      </div>
+      {d.cover && <Image src={d.cover} alt={d.coverAlt!} widths={[480, 800, 1200]} sizes="(max-width: 700px) 92vw, 45vw" loading="eager" fetchpriority="high" />}
+    </div>
+    <dl>{d.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+  </div>
+  <main id="main" class="story"><Content /></main>
+  <nav class="after" aria-label="More">
+    <p>{d.links.map((l) => <a href={l.href}>{l.label}</a>)}<a href="/work/">All work</a></p>
+    <p class="next"><span>Next</span><a href={workHref(next)}>{next.data.title}</a></p>
+  </nav>
+  <Footer />
+</Base>
+
+<style>
+  .lead { background: var(--bg); color: var(--fg); padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .in, dl { max-width: 72rem; margin-inline: auto; }
+  .in { display: grid; grid-template-columns: 1fr minmax(0, min(42%, calc(var(--r) * 70svh))); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: end; padding-top: clamp(1rem, 3vw, 2.5rem); width: calc(100% - 2 * var(--edge)); }
+  .in > :global(img) { width: 100%; }
+  h1 { font-size: clamp(2.9rem, 7.4vw, 6.8rem); line-height: .94; padding: .8rem 0 1.5rem; }
+  .org { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; }
+  .line { font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.35; max-width: 26em; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem 2.5rem; margin-top: clamp(2rem, 4vw, 3.5rem); width: calc(100% - 2 * var(--edge)); }
+  dt { font-weight: 600; }
+  dd { margin: 0; }
+
+  /* Headings sit left of the text on wide screens. Photos and the panel take the full width. */
+  .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); column-gap: clamp(1.5rem, 4vw, 4rem); max-width: 72rem; margin: auto; width: calc(100% - 2 * var(--edge)); padding: clamp(1rem, 3vw, 3rem) 0 clamp(3rem, 6vw, 5rem); }
+  .story > :global(*) { grid-column: 2; margin-bottom: 1.1rem; }
+  .story > :global(h2) { grid-column: 1; font-size: clamp(1.9rem, 3.2vw, 2.9rem); color: var(--berry); margin-top: clamp(2.5rem, 5vw, 4.5rem); grid-row: span 1; }
+  .story > :global(h2 + *) { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  .story > :global(p), .story > :global(ul) { font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.5; max-width: 36em; }
+  .story > :global(ul) { list-style: disc; padding-left: 1.2em; display: grid; gap: .5em; }
+  .story > :global(.row), .story > :global(.verdict) { grid-column: 1 / -1; margin-block: 1.25rem 1.75rem; }
+
+  .after { padding: 0 var(--edge) clamp(4rem, 8vw, 7rem); max-width: calc(72rem + 2 * var(--edge)); margin: auto; }
+  .after p:first-child { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-weight: 600; }
+  .next { padding-top: clamp(2.5rem, 5vw, 4.5rem); font-size: clamp(2rem, 5vw, 4.2rem); font-weight: 600; letter-spacing: -.04em; line-height: 1; text-wrap: balance; }
+  .next span { display: block; font-size: 1.1rem; letter-spacing: 0; padding-bottom: .8rem; }
+  .next a { text-decoration: none; color: var(--berry); }
+  .next a:hover { text-decoration: underline; text-decoration-thickness: 4px; }
+  @media (max-width: 700px) {
+    .in { grid-template-columns: 1fr; }
+    .story { grid-template-columns: minmax(0, 1fr); }
+    .story > :global(*), .story > :global(h2) { grid-column: 1; }
+    .story > :global(h2 + *) { margin-top: 0; }
+  }
+</style>

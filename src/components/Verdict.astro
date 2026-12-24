@@ -1,0 +1,71 @@
+---
+// Try-it panel for the contamination project. Same weights, limits and rules as contamination_monitor_node.py,
+// without its timing (the four-second window). Without JavaScript the scale still explains the three states.
+---
+<div class="verdict" data-state="normal">
+  <div class="light" aria-hidden="true"><i></i></div>
+  <div class="panel">
+    <p class="say" aria-live="polite"><b data-name>Normal</b> <span data-why>Both sensors look clean.</span></p>
+    <div class="scale">
+      <div class="zones" aria-hidden="true"><span style="flex:25">Normal</span><span style="flex:35">Reduced</span><span style="flex:40">Critical</span></div>
+      <div class="mark" data-mark aria-hidden="true"></div>
+      <p class="ends"><span>0</span><span style="left:25%">0.25</span><span style="left:60%">0.6</span><span style="left:100%">1</span></p>
+    </div>
+    <div class="sliders" hidden>
+      <label>How dirty the LiDAR looks <small>counts for 65%</small><input data-l type="range" min="0" max="1" step="0.05" value="0" /></label>
+      <label>How dirty the camera looks <small>counts for 35%</small><input data-c type="range" min="0" max="1" step="0.05" value="0" /></label>
+    </div>
+  </div>
+</div>
+
+<style>
+  .verdict { --on: #46c86a; display: grid; grid-template-columns: auto 1fr; gap: clamp(1.25rem, 4vw, 3.5rem); background: var(--pine); color: var(--moss); padding: clamp(1.25rem, 4vw, 3rem); }
+  .verdict[data-state='reduced'] { --on: #ffc23d; }
+  .verdict[data-state='critical'] { --on: #ff5a4d; }
+  .light { width: clamp(2.6rem, 6vw, 4.5rem); background: #101d16; padding: .5rem; }
+  .light i { display: block; height: 100%; background: radial-gradient(circle, var(--on) 42%, transparent 46%) 0 0 / .8rem .8rem; }
+  .say { font-size: clamp(1.1rem, 1.8vw, 1.4rem); min-height: 6.6em; line-height: 1.35; }
+  .say b { display: block; font-size: clamp(2.4rem, 6vw, 4.5rem); letter-spacing: -.04em; line-height: 1.05; font-weight: 600; color: var(--on); }
+  .scale { position: relative; }
+  .zones { display: flex; gap: 3px; font-size: .95rem; font-weight: 600; color: #14181a; }
+  .zones span { padding: .5rem .6rem; background: #46c86a; min-width: 0; }
+  .zones span:nth-child(2) { background: #ffc23d; }
+  .zones span:nth-child(3) { background: #ff7a6e; }
+  .mark { position: absolute; top: -1.1rem; left: 0; margin-left: -.6rem; border: .6rem solid transparent; border-top: .85rem solid #fff; border-bottom: 0; }
+  .ends { position: relative; height: 1.6rem; font-size: .9rem; margin-top: .55rem; }
+  .ends span { position: absolute; }
+  .ends span:nth-child(n + 2) { transform: translateX(-50%); }
+  .ends span:last-child { transform: translateX(-100%); }
+  .sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2.5rem; padding-top: 1.75rem; }
+  .sliders[hidden] { display: none; }
+  label { font-weight: 600; }
+  small { display: block; font-size: .9rem; font-weight: 400; color: #b9c9be; }
+  input { width: 100%; height: 2.2rem; accent-color: var(--coral); display: block; }
+  @media (max-width: 640px) { .sliders { grid-template-columns: 1fr; } .zones span { padding-inline: .35rem; font-size: .8rem; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.verdict').forEach((el) => {
+    const get = <T extends HTMLElement>(s: string) => el.querySelector<T>(s)!;
+    const lidar = get<HTMLInputElement>('[data-l]'), camera = get<HTMLInputElement>('[data-c]');
+    const words = { normal: 'Normal', reduced: 'Reduced', critical: 'Critical' };
+    function update() {
+      const l = +lidar.value, c = +camera.value;
+      let score = 0.65 * l + 0.35 * c;
+      if (c > 0.8 && l < 0.1) score = Math.min(score, 0.7);
+      if (l > 0.6 && c > 0.6) score = Math.max(score, 0.6);
+      let state: keyof typeof words = score >= 0.6 ? 'critical' : score >= 0.25 ? 'reduced' : 'normal';
+      let why = { normal: 'The sensors can be relied on.', reduced: 'Something is in the way. Be careful.', critical: 'Stop trusting what you see.' }[state];
+      if (state !== 'critical' && l > 0.4 && c < 0.2) { state = 'critical'; why = 'The camera looks fine, but the LiDAR is clearly blocked. That alone is enough.'; }
+      else if (state !== 'critical' && l > 0.5 && c > 0.3) { state = 'critical'; why = 'Both sensors are getting worse together. The system does not wait for the score.'; }
+      el.dataset.state = state;
+      get('[data-name]').textContent = words[state];
+      get('[data-why]').textContent = `Score ${score.toFixed(2)}. ${why}`;
+      get('[data-mark]').style.left = `${score * 100}%`;
+    }
+    get('.sliders').hidden = false;
+    lidar.value = '0.3'; camera.value = '0.4';
+    el.addEventListener('input', update);
+    update();
+  });
+</script>

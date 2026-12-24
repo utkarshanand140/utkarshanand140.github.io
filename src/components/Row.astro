@@ -1,0 +1,19 @@
+---
+// Photos, clips and videos side by side at one shared height. Never cropped, never taller than the screen.
+import Media from './Media.astro';
+import { ratio, type Media as Item } from '../data/journey';
+interface Props { items: Item[] }
+const { items } = Astro.props;
+---
+<div class="row" style={`--sum:${items.reduce((n, m) => n + ratio(m), 0).toFixed(3)}`}>
+  {items.map((m) => <Media item={m} alone={items.length === 1} />)}
+</div>
+
+<style>
+  .row {
+    display: flex; width: 100%; gap: 1.25rem; align-items: flex-start; margin-bottom: 1.75rem;
+    max-width: min(72rem, calc(var(--sum) * max(26rem, 76svh) + 2.5rem));
+    margin-inline: max(0px, (100% - 72rem) / 2) auto;
+  }
+  @media (max-width: 640px) { .row { flex-wrap: wrap; max-width: none; } }
+</style>

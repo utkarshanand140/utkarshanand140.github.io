@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+---
+<Base title="Page not found | Utkarsh Anand">
+  <div class="lost">
+    <Header contact="/#contact" />
+    <main id="main">
+      <h1>There is no page here.</h1>
+      <p>The robot has come to a safe stop. Try <a href="/">the front page</a>, <a href="/work/">my work</a> or <a href="/writing/">my writing</a>.</p>
+    </main>
+    <svg viewBox="-150 -92 300 100" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#8aa394" stroke-width="12"><path d="M-62-44l-40 4 38 40M62-44l-40 4 38 40" /></g>
+      <rect x="-84" y="-72" width="168" height="38" rx="12" fill="#ff8a80" /><rect x="70" y="-62" width="44" height="30" rx="9" fill="#ff8a80" /><path d="M95-47h11" stroke="#20382b" stroke-width="4" />
+      <rect x="-14" y="-82" width="28" height="10" rx="3" fill="#ff5a4d" />
+      <g stroke="#eef1e8" stroke-width="13"><path d="M-62-44l-56 3 38 41M62-44l-56 3 38 41" /></g>
+      <path d="M-150 7h300" stroke="#8aa394" stroke-width="1.5" />
+    </svg>
+  </div>
+</Base>
+
+<style>
+  .lost { --bar: var(--pine); --on-bar: var(--moss); min-height: 100svh; background: var(--pine); color: var(--moss); display: flex; flex-direction: column; }
+  main { padding: clamp(2rem, 6vw, 6rem) var(--edge) 3rem; }
+  h1 { font-size: clamp(3.2rem, 10vw, 9rem); color: var(--coral); max-width: 8em; }
+  p { font-size: clamp(1.2rem, 2vw, 1.6rem); padding-top: 1.75rem; max-width: 30em; }
+  svg { width: min(28rem, 100% - 2 * var(--edge)); margin: auto var(--edge) 3rem auto; }
+</style>

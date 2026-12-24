@@ -3,7 +3,7 @@
 import { chapters } from '../data/journey';
 ---
 <nav class="trail" aria-label="Journey">
-  <ol>{chapters.map((c) => <li><a href={`#${c.id}`}><b>{c.stop}</b><span>{c.when}</span></a></li>)}</ol>
+  <ol>{chapters.map((c) => <li><a href={`#${c.id}`}><b>{c.stop}</b><span>{c.where}</span></a></li>)}</ol>
   <svg class="dog" viewBox="-130 -140 260 146" aria-hidden="true">
     <g data-legs stroke="#8aa394" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="-62,-90 -98,-47 -56,0" /><polyline points="62,-90 14,-53 40,0" /></g>
     <g data-body><rect x="-84" y="-118" width="168" height="38" rx="12" fill="#ff8a80" /><rect x="70" y="-128" width="44" height="30" rx="9" fill="#ff8a80" /><circle cx="101" cy="-113" r="5.5" fill="#20382b" /></g>

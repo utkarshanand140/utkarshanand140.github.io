@@ -1,0 +1,17 @@
+---
+import { links } from '../data/profile';
+---
+<footer id="contact">
+  <h2>Building something that has to be safe? Write to me.</h2>
+  <p class="mail"><a href={links[0].href}>{links[0].text}</a></p>
+  <ul>{links.slice(1).map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+  <p class="uni">Utkarsh Anand, M.Sc. Robotic Systems Engineering, RWTH Aachen University</p>
+</footer>
+
+<style>
+  footer { background: var(--pine); color: var(--moss); padding: clamp(4rem, 8vw, 7rem) var(--edge) 3rem; }
+  h2 { font-size: clamp(2.4rem, 6vw, 5.5rem); color: var(--coral); max-width: 13em; }
+  .mail { font-size: clamp(1.1rem, 3vw, 2.2rem); font-weight: 500; padding-top: 2rem; overflow-wrap: anywhere; }
+  ul { display: flex; gap: 2rem; padding-top: 1.25rem; }
+  .uni { padding-top: 4rem; color: #b9c9be; }
+</style>

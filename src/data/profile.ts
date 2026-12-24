@@ -6,10 +6,11 @@ export const person = {
   role: 'Robotics engineer',
   now: 'Robot Software Integration Intern, Synapticon',
   place: 'Germany',
+  study: { degree: 'M.Sc. Robotic Systems Engineering', at: 'RWTH Aachen University', note: 'A German University of Excellence and a member of TU9, the alliance of leading technical universities.' },
   statement: 'I work on robots that stay safe and reliable when something goes wrong.',
   intro: [
     'I trained as an electrical engineer and kept ending up next to robots: one inside a rocket, then a few that walk.',
-    'Now I study robotics at RWTH Aachen and work on robot software at Synapticon. What interests me most right now is functional safety: making sure a robot does the right thing when a part of it fails.',
+    'Now I am at RWTH Aachen University, doing my master’s in Robotic Systems Engineering, and I work on robot software at Synapticon. What interests me most right now is functional safety: making sure a robot does the right thing when a part of it fails.',
   ],
   focus: ['Functional safety', 'Safe, reliable robots', 'More robotics projects'],
 };
@@ -44,7 +45,7 @@ export const patents = [
 ];
 
 export const education = [
-  { years: '2025 to present', degree: 'M.Sc. Robotics Systems Engineering', school: 'RWTH Aachen University' },
+  { years: '2025 to present', degree: 'M.Sc. Robotic Systems Engineering', school: 'RWTH Aachen University' },
   { years: '2020 to 2024', degree: 'B.Tech. Electrical and Electronics Engineering', school: 'Manipal Institute of Technology' },
 ];
 
@@ -53,9 +54,9 @@ export const awards = [
   { year: 2023, title: '2nd place, Design Dentaverse 1.0 hackathon (smart scrub)' },
 ];
 
-export const writing = [
-  { date: '2025-01-27', title: 'Reinforcement Learning series 01: an introduction to RL' },
-  { date: '2024-09-07', title: 'Working with W5500 on Arduino microcontrollers' },
-  { date: '2024-04-05', title: 'Leveraging Lazy Predict' },
-  { date: '2024-03-29', title: 'Top tools and resources for researchers in 2024' },
+// Older circuit board work, kept to one sentence on purpose.
+export const boards = [
+  { title: 'an analog to I2C converter', href: 'https://drive.google.com/drive/folders/1ufRh2NZzXsDTam_lf5W0o3Z7jw3xE2hi' },
+  { title: 'a posture-correcting scrub', href: 'https://drive.google.com/drive/folders/1eBk3MGH6kwdtt6H7Ej7JfL8uCO4_Dj8D' },
+  { title: 'a solar sensor for trees', href: '' },
 ];

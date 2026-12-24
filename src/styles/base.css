@@ -7,7 +7,8 @@
   --edge: clamp(1.25rem, 5vw, 5rem);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.7rem; }
+html { -webkit-text-size-adjust: 100%; }
+html:has(.trail) { scroll-padding-top: 4.7rem; }
 body { margin: 0; font: 400 1.125rem/1.5 'Host Grotesk Variable', system-ui, sans-serif; background: var(--moss); color: var(--ink); }
 h1, h2, h3, p, figure, ul, ol { margin: 0; }
 ul, ol { list-style: none; padding: 0; }

@@ -23,7 +23,7 @@ export const ratio = (m: Media) =>
   m.kind === 'image' ? m.img.width / m.img.height : m.kind === 'clip' ? m.width / m.height : 16 / 9;
 
 export interface Chapter {
-  id: string; stop: string; when: string; bg: string; fg: string;
+  id: string; stop: string; where: string; when: string; bg: string; fg: string;
   title: string; org: string; orgHref: string; orgNote: string; role: string;
   text: string[]; points: { head: string; body: string }[];
   rows: Media[][]; links: { label: string; href: string }[];
@@ -31,7 +31,7 @@ export interface Chapter {
 
 export const chapters: Chapter[] = [
   {
-    id: 'rockets', stop: 'Rockets', when: '2021 to 2023', bg: '#1d5fa8', fg: '#f3f7fb',
+    id: 'rockets', stop: 'Rockets', where: 'thrustMIT', when: '2021 to 2023', bg: '#1d5fa8', fg: '#f3f7fb',
     title: 'First, rockets',
     org: 'thrustMIT', orgHref: 'https://www.thrustmit.in/', orgNote: 'The student rocketry team at Manipal Institute of Technology.',
     role: 'Head of Payload, Launch Operations Lead',
@@ -58,7 +58,7 @@ export const chapters: Chapter[] = [
     links: [{ label: 'Read the STEWIE paper', href: 'https://arxiv.org/abs/2411.04046' }, { label: 'See the code', href: 'https://github.com/utkarshanand140/Stewie-Robot' }],
   },
   {
-    id: 'legs', stop: 'Legs', when: '2024 to 2025', bg: '#c9d6d3', fg: '#16211f',
+    id: 'legs', stop: 'Legs', where: 'Strider Robotics', when: '2024 to 2025', bg: '#c9d6d3', fg: '#16211f',
     title: 'Then, legs',
     org: 'Strider Robotics', orgHref: 'https://www.strider-robotics.in/', orgNote: 'A spin-off from the Indian Institute of Science in Bengaluru, building four-legged robots for industrial inspection.',
     role: 'Intern, then Associate Electrical Systems Engineer',
@@ -84,9 +84,9 @@ export const chapters: Chapter[] = [
     links: [{ label: 'Read my bachelor thesis', href: 'https://drive.google.com/file/d/1t88hy3gwzRSf944u6wM3BCv4MBd1ORGP/view' }],
   },
   {
-    id: 'senses', stop: 'Senses', when: '2025 to now', bg: '#7c2436', fg: '#ffeadd',
+    id: 'senses', stop: 'Senses', where: 'RWTH Aachen', when: '2025 to now', bg: '#7c2436', fg: '#ffeadd',
     title: 'Robots that know when they can’t see',
-    org: 'RWTH Aachen University', orgHref: 'https://www.rwth-aachen.de/', orgNote: 'Where I am studying for an M.Sc. in Robotics Systems Engineering.',
+    org: 'RWTH Aachen University', orgHref: 'https://www.rwth-aachen.de/', orgNote: 'A German University of Excellence and a member of TU9, the alliance of leading technical universities. I am studying here for an M.Sc. in Robotic Systems Engineering.',
     role: 'Student project',
     text: [
       'A dirty sensor rarely announces itself. It keeps sending data, and the robot keeps believing it.',
@@ -109,10 +109,10 @@ export const chapters: Chapter[] = [
         { kind: 'clip', src: '/media/contamination-pov.mp4', poster: '/media/contamination-pov.jpg', width: 540, height: 960, label: 'Close-up video: the status light turns from green to red as the sensors are sprayed', caption: 'Water hits the sensors and the light turns red' },
       ],
     ],
-    links: [{ label: 'See the code and data', href: 'https://github.com/utkarshanand140/sensor-contamination-detection-ros2' }],
+    links: [{ label: 'Read the full story', href: '/work/sensor-contamination/' }, { label: 'See the code and data', href: 'https://github.com/utkarshanand140/sensor-contamination-detection-ros2' }],
   },
   {
-    id: 'safety', stop: 'Safety', when: '2026 to now', bg: '#ff8a80', fg: '#2a1013',
+    id: 'safety', stop: 'Safety', where: 'Synapticon', when: '2026 to now', bg: '#ff8a80', fg: '#2a1013',
     title: 'A stopped robot isn’t always a safe one',
     org: 'Synapticon', orgHref: 'https://www.synapticon.com/en/products/positron-safety-ai', orgNote: 'A company near Stuttgart that makes drives, actuators and safety systems for robots.',
     role: 'Robot Software Integration Intern',

@@ -4,9 +4,9 @@
 This repo will be public. Never put private details (phone numbers, keys, private documents) in it.
 
 ## 1. Current state
-- **Phase:** the owner chose the Outdoors direction plus the walking robot (2026-12-24). The real front page is built from it at `/`.
-- **Waiting on the owner:** approval of the front page, and corrections to its draft copy.
-- **Next:** designs for the work index, case study, article and 404 pages. Then content, writing migration, project generator, finishing, launch.
+- **Phase:** design round 3. Every page type is built with real content: front page, work index, case study, writing index, article, 404.
+- **Waiting on the owner:** approval of these pages, and corrections to their draft copy.
+- **Next:** quadruped case study (needs the thesis PDF from the owner), move the other three articles, project generator, print and link-preview, launch.
 - **Not yet done:** no GitHub repo, not deployed, no deploy workflow. The old site is still live.
 - **Old site fix:** done on 2026-12-24. Template demo pages and another person's awards list were removed from the old repo, pushed, and confirmed gone (404) on the live site.
 - **Also found:** the old blog site serves a placeholder "Lorem ipsum" CV at `utkarsh-blogs.netlify.app/uploads/resume.pdf`. It goes away when that site becomes a redirect.
@@ -26,6 +26,7 @@ A from-scratch replacement for a Hugo academic-template site (`utkarshanand140/p
 | Lead with the person and one memorable idea | Shared by the personal sites studied: dennissnellenberg.com, maggieappleton.com, robbowen.digital, bruno-simon.com, lynnandtonic.com, rauno.me |
 | Scroll-driven walking robot in the chapter bar | Owner said yes on 2026-12-24. It stands still with reduced motion or no JavaScript |
 | Front page tells a journey: rockets, legs, senses, safety | Owner wants the story to move from electrical engineering to robotics, ending at functional safety |
+| RWTH Aachen University is named in the hero, chapter bar, Study section, case study and footer | Owner wants recruiters to see it. Name only: the RWTH logo is protected, so do not use it without permission |
 | Circuit board projects get one sentence | Owner does not want them highlighted |
 | Company videos are embedded, never copied | They belong to the companies. YouTube loads only after a visitor presses play |
 | Case studies: sensor contamination, quadruped battery and e-stop | Owner's choice |
@@ -52,12 +53,20 @@ npm run build    # type check, then static build into dist/
 - `src/components/Trail.astro` is the chapter bar and robot. `src/components/Media.astro` shows a photo, a local clip or a YouTube video.
 - Short local clips: `public/media/`, 540 px wide MP4, no sound, with a JPG cover.
 - If the preview returns 404 for new pages after files were deleted, restart the dev server.
-- Shared facts: `src/data/profile.ts`. Projects: `src/data/projects.ts` (temporary; moves to `src/content/work/<slug>/`).
+- Shared facts: `src/data/profile.ts`.
+- **Add a project:** make `src/content/work/<slug>/index.md` (or `.mdx` to use components). Fields are in `src/content.config.ts`. With text below the fields it gets its own page; without text it is only listed and links to its first link. `tier: lead` shows it large and needs a cover photo.
+- **Add an article:** make `src/content/writing/<slug>/index.md`. `elsewhere` points to the old blog for articles that have not moved. When one moves, add its text and delete `elsewhere`.
+- Case study components: `Row.astro` (photos, clips, videos) and `Verdict.astro` (the try-it panel; it repeats the rules of `contamination_monitor_node.py`, so change both together).
+- Formulas: `$...$` and `$$...$$` become MathML at build time through a small plugin in `astro.config.mjs`.
+- `npm audit` reports issues in Astro's build-time SVG optimiser. They do not reach the published site. Do not run `npm audit fix --force`; it downgrades Astro.
 - Images: `src/assets/img/`. Resize to 2000 px at most and strip metadata (originals can carry GPS) before adding.
 
 ## 6. Content rules
 - Every claim and number needs a source: old site, CV, project README, or the owner.
 - Company descriptions come only from public pages: synapticon.com (Positron Safety AI), strider-robotics.in (About). Strider news from after July 2025 is not the owner's work.
+- The degree is called "M.Sc. Robotic Systems Engineering" (not "Robotics"). Run by RWTH International Academy, awarded by RWTH Aachen University.
+- RWTH facts: University of Excellence status was confirmed in March 2026 (uni-bonn.de/en/news/040-2026); TU9 membership is on tu9.de. Avoid ranking numbers, they go out of date.
+- Contamination case study: numbers come from the code, not from `docs/Architecture.png`, which gives a different time window (1.5 s; the code uses 4 s). No accuracy figure exists, so none is claimed.
 - The CV supports the radio emergency stop, battery system and CAN work at Strider.
 - Altair altitude: the team's video says 10,331 ft, the STEWIE README says about 10,380 ft. The page says "just over 10,300 feet".
 - Quadruped case study uses only the public thesis PDF. Nothing internal to Strider Robotics or Synapticon.
@@ -77,3 +86,4 @@ npm run build    # type check, then static build into dist/
 - **2026-12-24:** Pushed the old-site fix with the owner's OK. Its local clone has an HTTPS remote with no saved login, so the push used the SSH address.
 - **2026-12-24:** Owner rejected takes A, B and C. Studied real personal sites and built takes 1, 2 and 3 from scratch. Old takes are in git history (commit 98e54e6).
 - **2026-12-24:** Owner chose Outdoors with the walking robot. Built the real front page: four chapters, uncropped photos, company videos, clips from the contamination project. Removed the three design takes (commit 34a5ac1 has them). Not tested: reduced motion, no JavaScript, keyboard only, Lighthouse.
+- **2026-12-24:** Built the work index, contamination case study, writing index, one article (RL 01, spelling fixed and one swapped term corrected) and the 404 page. Made RWTH Aachen prominent. Updated Astro to 7.5.3 and added MDX and KaTeX. Checked at 1280, 768 and 375 px, all links, and the panel by keyboard. Not tested: reduced motion, no JavaScript, Lighthouse.

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" font-family="Host Grotesk, system-ui, sans-serif" font-size="24" fill="#1c2b22">
+  <path fill="#20382b" d="M270 30h300v96H270z"/><path fill="#7c2436" d="M270 274h300v96H270z"/>
+  <g fill="#fff" font-size="32" font-weight="600" text-anchor="middle"><text x="420" y="89">Agent</text><text x="420" y="333">Environment</text></g>
+  <g fill="none" stroke="#b3303f" stroke-width="5"><path d="M570 78h110v244h-96"/><path d="M270 322H160V78h96"/></g>
+  <path fill="#b3303f" d="M570 322l26-14v28zM270 78l-26-14v28z"/>
+  <text x="700" y="207">action</text><text x="20" y="193">state and</text><text x="20" y="223">reward</text>
+</svg>

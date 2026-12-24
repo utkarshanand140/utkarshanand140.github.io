@@ -1,0 +1,17 @@
+---
+const { contact = '#contact' } = Astro.props as { contact?: string };
+const path = Astro.url.pathname;
+const items = [['Journey', '/#rockets'], ['Work', '/work/'], ['Writing', '/writing/'], ['Contact', contact]];
+---
+<header class="top">
+  <a class="name" href="/">Utkarsh Anand</a>
+  <nav aria-label="Main">{items.map(([label, href]) => <a href={href} aria-current={path === href ? 'page' : path.startsWith(href) && !href.includes('#') ? 'true' : undefined}>{label}</a>)}</nav>
+</header>
+
+<style>
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding: 1.6rem var(--edge); background: var(--bar, var(--moss)); color: var(--on-bar, var(--ink)); }
+  .name { font-weight: 600; }
+  nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-weight: 500; }
+  a { text-decoration: none; }
+  a:hover, a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+</style>

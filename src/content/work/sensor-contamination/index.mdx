@@ -1,0 +1,85 @@
+---
+title: Robots that know when they can’t see
+line: A ROS 2 system that notices when dust, water or mud covers a robot’s sensors, and says so.
+year: 2026
+org: RWTH Aachen University
+tier: lead
+order: 1
+cover: ../../../assets/img/contamination-rig.jpg
+coverAlt: LiDAR, camera and green status light on a test rig
+bg: '#7c2436'
+fg: '#ffeadd'
+facts:
+  - { label: Where, value: 'RWTH Aachen University, M.Sc. Robotic Systems Engineering' }
+  - { label: My part, value: 'Recording, analysis and the ROS 2 software' }
+  - { label: Sensors, value: 'LiDAR and colour camera from SICK' }
+  - { label: Built with, value: 'ROS 2 Jazzy, Python, OpenCV, NumPy' }
+links:
+  - { label: See the code and data, href: 'https://github.com/utkarshanand140/sensor-contamination-detection-ros2' }
+---
+import Row from '../../../components/Row.astro';
+import Verdict from '../../../components/Verdict.astro';
+import clean from '../../../assets/img/camera-clean.jpg';
+import water from '../../../assets/img/camera-water.jpg';
+import mud from '../../../assets/img/camera-mud.jpg';
+import lclean from './lidar-clean.jpg';
+import lwater from './lidar-water.jpg';
+import lmud from './lidar-mud.jpg';
+import plotLidar from './plot-lidar.png';
+import plotCamera from './plot-camera.png';
+
+## The problem
+
+A robot trusts its sensors. Put mud on the lens and pictures keep arriving, in the same size and the same format. The LiDAR even returns the same number of points, clean or covered.
+
+Nothing in the data says “I can’t see”. The robot has to work that out for itself.
+
+<Row items={[
+  { kind: 'image', img: clean, alt: 'Sharp camera view of a workshop', caption: 'Camera, clean' },
+  { kind: 'image', img: water, alt: 'The same workshop, partly blurred by water', caption: 'Water' },
+  { kind: 'image', img: mud, alt: 'The same workshop, mostly hidden by dark blotches of mud', caption: 'Mud' },
+]} />
+
+<Row items={[
+  { kind: 'image', img: lclean, alt: 'LiDAR points outlining a room in detail', caption: 'LiDAR, clean. Points enlarged and brightened in all three' },
+  { kind: 'image', img: lwater, alt: 'LiDAR points with some detail missing', caption: 'Water' },
+  { kind: 'image', img: lmud, alt: 'LiDAR points with large parts of the room missing', caption: 'Mud' },
+]} />
+
+## Finding a signal
+
+I recorded both sensors clean, then with dust, water and mud on them, and looked for numbers that change when the view gets worse. Vishnucharan, Saimothish and Kishore helped collect the data.
+
+Two stood out: how strongly the LiDAR’s light comes back, and how sharp the camera picture is.
+
+Dust was the easy case, because it weakens the LiDAR signal clearly. Water hardly changes it. On the camera, water shows up as short moments of blur. One sensor alone would miss things, so the system listens to both.
+
+<Row items={[
+  { kind: 'image', img: plotLidar, alt: 'Box plot of LiDAR signal strength. Dust sits well below clean. Spray sits slightly above clean.', caption: 'LiDAR signal strength. Dust falls below the limits, water does not' },
+  { kind: 'image', img: plotCamera, alt: 'Box plot of camera sharpness. Dust is lower than clean. Spray is similar to clean, with a few very low readings.', caption: 'Camera sharpness. Water shows up as the few very low readings' },
+]} />
+
+## Making the call
+
+Each sensor gets a score from 0, clean, to 1, badly covered. The two are combined, with more weight on the LiDAR, and the result becomes one of three states: Normal, Reduced or Critical.
+
+<Verdict />
+
+One strange reading should not stop a robot, so the system looks at the last four seconds before it changes its mind. It is quick to warn and slow to relax. A warning needs 40% of recent readings to agree. Going back to Normal needs 70%, and both sensors have to look clean again.
+
+## On the bench
+
+A status light shows the state. Spray the sensors and it turns red. Wipe them and it goes back to green.
+
+<Row items={[
+  { kind: 'clip', src: '/media/contamination-demo.mp4', poster: '/media/contamination-demo.jpg', width: 540, height: 960, label: 'Video: the status light turns red after the sensors are sprayed, and green again after they are wiped', caption: 'Spray, red light, wipe, green light' },
+  { kind: 'clip', src: '/media/contamination-pov.mp4', poster: '/media/contamination-pov.jpg', width: 540, height: 960, label: 'Close-up video: the status light turns from green to red as the sensors are sprayed', caption: 'The same test up close' },
+]} />
+
+## What it can’t do yet
+
+- The limits are fixed. They do not adapt to a new place or new light.
+- They are tuned to these two sensors. Another LiDAR would need its own.
+- Nothing is learned from data yet. The rules are written by hand.
+
+Next I would like limits that adapt, a learned way of combining the sensors, and a signal that starts a cleaning system.
