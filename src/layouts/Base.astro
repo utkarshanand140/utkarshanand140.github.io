@@ -13,8 +13,6 @@ const full = (path: string) => new URL(path, Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <!-- Remove at launch -->
-    <meta name="robots" content="noindex" />
     <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={full(Astro.url.pathname)} />
