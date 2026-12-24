@@ -14,7 +14,7 @@ const { e, next } = Astro.props;
 const { Content } = await render(e);
 const d = e.data;
 ---
-<Base title={`${d.title} | Utkarsh Anand`} description={d.line}>
+<Base title={`${d.title} | Utkarsh Anand`} description={d.line} article preview={d.cover && { src: `/work/${e.id}/preview.jpg`, alt: d.coverAlt! }}>
   <div class="lead" style={`--bg:${d.bg};--fg:${d.fg};--bar:${d.bg};--on-bar:${d.fg};--r:${d.cover ? d.cover.width / d.cover.height : 1}`}>
     <Header />
     <div class="in">

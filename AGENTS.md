@@ -4,9 +4,9 @@
 This repo will be public. Never put private details (phone numbers, keys, private documents) in it.
 
 ## 1. Current state
-- **Phase:** content is in, and the project generator works. Front page, work index, both case studies, writing index, all four articles and 404 are built with real content.
-- **Waiting on the owner:** approval of these pages, and corrections to their draft copy.
-- **Next:** print layout and link-preview image, launch, old sites as redirects.
+- **Phase:** built and checked, ready to launch. Front page, work index, both case studies, writing index, all four articles and 404 are built with real content.
+- **Waiting on the owner:** final design approval, and corrections to the draft copy.
+- **Next:** launch, only on the owner's go, one step at a time: remove the `noindex` line in `Base.astro`, add the deploy workflow, create the public repo, push, turn on Pages, check the live site. Then run Lighthouse (pagespeed.web.dev) on the live address. After that, turn the old sites into redirects.
 - **Needed from the owner:** new CV PDF.
 - **Not yet done:** no GitHub repo, not deployed, no deploy workflow. The old site is still live.
 - **Old site fix:** done on 2026-12-24. Template demo pages and another person's awards list were removed from the old repo, pushed, and confirmed gone (404) on the live site.
@@ -56,6 +56,9 @@ npm run build    # type check, then static build into dist/
 - Short local clips: `public/media/`, 540 px wide MP4, no sound, with a JPG cover.
 - If the preview returns 404 for new pages after files were deleted, restart the dev server.
 - Shared facts: `src/data/profile.ts`.
+- Print: `src/styles/print.css` makes the paper version of every page (front page 3 sides of A4). After changing a layout, look at a print preview.
+- Link preview: `public/preview.jpg` (1200 x 630) comes from `scripts/preview-image.html`. To remake it, take a screenshot with `firefox --headless --window-size=1200,630 --screenshot preview.png file:///full/path/to/scripts/preview-image.html` and save it as a JPG. It leaves out the internship on purpose, because shared previews stay around for a long time. Case studies get their own from their cover photo (`src/pages/work/[id]/preview.jpg.ts`).
+- Article feed: `/rss.xml`, built by `src/pages/rss.xml.ts`.
 - **Add a project:** `npm run new:project "Name" path/to/photo.jpg`. The photo is optional; it is resized and its metadata removed. This makes `src/content/work/<slug>/` from `scripts/project-template.mdx` as a draft. Replace every TODO, then delete the `draft: true` line.
   - Drafts show only in the local preview. The build stops if a published project still says TODO, or if a field, cover photo or image description is missing.
   - `tier: lead` is large and also appears on the front page after the journey, unless a chapter in `journey.ts` already covers it (`work:`). `standard` is a short entry. `archive` is only on the Work page.
@@ -96,3 +99,4 @@ npm run build    # type check, then static build into dist/
 - **2026-12-24:** Built the work index, contamination case study, writing index, one article (RL 01, spelling fixed and one swapped term corrected) and the 404 page. Made RWTH Aachen prominent. Updated Astro to 7.5.3 and added MDX and KaTeX. Checked at 1280, 768 and 375 px, all links, and the panel by keyboard. Not tested: reduced motion, no JavaScript, Lighthouse.
 - **2026-12-24:** Wrote the quadruped case study from the public thesis, with a small stop demo. Moved the other three articles in, fixed errors, dropped images without clear rights and a link to a private company repository. Removed the TU9 line, made RWTH quieter, underlined Synapticon. Checked at 1280, 768 and 375 px and all links. Not tested: reduced motion, no JavaScript, Lighthouse.
 - **2026-12-24:** Built the project template and generator. New large projects now reach the front page, drafts show in the preview, and unfinished projects stop the build. Tested with eight trial projects (one to six large ones, three widths, wrong input), then removed them.
+- **2026-12-24:** Added the print layout, link previews, article feed and README. Checked in Firefox and the built-in Chromium: printed PDFs, reduced motion, no JavaScript, keyboard focus, contrast, headings, touch targets, overflow at 375, 768 and 1280 px. First load of the front page is 433 KB. Lighthouse needs Chrome, which is not installed, so it is left for after launch. `.nvmrc` named a Node version too old for Astro; now 22.24.0.

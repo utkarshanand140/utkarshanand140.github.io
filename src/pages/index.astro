@@ -7,7 +7,7 @@ import Row from '../components/Row.astro';
 import LeadProject from '../components/LeadProject.astro';
 import Footer from '../components/Footer.astro';
 import { getWork, workHref, getWriting, writingHref } from '../data/collections';
-import { person, history, publications, patents, education, awards } from '../data/profile';
+import { person, links, history, publications, patents, education, awards } from '../data/profile';
 import { chapters } from '../data/journey';
 import forest from '../assets/img/quadruped-forest.jpg';
 
@@ -27,6 +27,7 @@ const years = (h: { from: string; to: string }) => [...new Set([h.from.slice(0, 
       <p class="uni">{person.study.degree}<b>{person.study.at}</b></p>
       <p>{person.statement}</p>
       <p class="now">Now: {person.now.role} at <a class="mark" href="#safety">{person.now.at}</a></p>
+      <p class="on-paper">{links.map((l) => <>{l.label}: {l.href.replace(/^(mailto:|https:\/\/(www\.)?)|\/$/g, '')}<br /></>)}</p>
     </div>
     <Image src={forest} alt="Utkarsh kneeling beside a four-legged robot in a pine forest" widths={[480, 800, 1200]} sizes="(max-width: 700px) 100vw, 56vw" loading="eager" fetchpriority="high" />
   </header>

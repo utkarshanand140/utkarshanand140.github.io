@@ -11,7 +11,7 @@ export async function getStaticPaths() {
 const { e } = Astro.props;
 const { Content } = await render(e);
 ---
-<Base title={`${e.data.title} | Utkarsh Anand`} description={e.data.summary}>
+<Base title={`${e.data.title} | Utkarsh Anand`} description={e.data.summary} article>
   <Header />
   <main id="main">
     <header>

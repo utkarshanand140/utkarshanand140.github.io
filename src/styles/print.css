@@ -1,0 +1,88 @@
+/* Paper version of every page: dark text on white, no menus, no videos, addresses written out.
+   It overrides the scoped component styles, hence the !important. */
+.on-paper { display: none; }
+
+@media print {
+  @page { margin: 15mm 16mm; }
+  html { font-size: 9.6pt; }
+  body { font-size: 1rem; line-height: 1.42; }
+  *, *::before, *::after { background: transparent !important; color: #111 !important; }
+  h1, h2 { color: var(--berry) !important; }
+  .on-paper { display: block; }
+  .skip, nav:not(.after), .next, .after a[href^='/'], .top, .stop, .verdict, .row .clip, .back, .aside, .focus, footer h2, body:has(.hero) footer { display: none !important; }
+
+  /* Everything loses its screen padding and big type. */
+  .hero, .intro, .chapter, .study, .list, .lead, .in, .story, .copy, footer, article, main, dl, .rest { padding: 0 !important; margin: 0 !important; max-width: none !important; width: auto !important; min-height: 0 !important; }
+  h1 { font-size: 26pt !important; line-height: 1 !important; padding: 0 0 .5rem !important; margin: 0 !important; }
+  h2 { font-size: 14pt !important; line-height: 1.1 !important; letter-spacing: -.02em; margin: 0 0 .6rem !important; }
+  h3 { font-size: 1rem !important; letter-spacing: 0 !important; margin: 0 !important; }
+  h1, h2, h3, .head { break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  li, figure, img, pre, .study > div > div, .points { break-inside: avoid; }
+
+  /* Front page */
+  .hero { display: grid !important; grid-template-columns: 1fr 34mm !important; gap: 8mm; align-items: start; }
+  .hero > img { align-self: start !important; }
+  .copy { display: block !important; }
+  .copy > p { font-size: 1.1rem !important; margin: .35rem 0 0 !important; }
+  .uni b { font-size: 1.35rem !important; }
+  .copy > .now { font-size: 1.1rem !important; }
+  .intro { font-size: 1.15rem !important; line-height: 1.4 !important; letter-spacing: 0 !important; gap: .5em !important; margin-top: 1.2rem !important; }
+  .chapter, .study, .list { margin-top: 1.4rem !important; }
+  .chapter .row { display: none !important; }
+  .head { gap: 8mm !important; align-items: start !important; grid-template-columns: 1.4fr 1fr !important; }
+  .side { font-size: 1rem !important; gap: .15rem !important; }
+  .side .org { font-size: 1.15rem !important; }
+  .on-paper { font-size: 1rem !important; max-width: none !important; }
+  .chapter .story { font-size: 1rem !important; line-height: 1.42 !important; gap: .4em !important; padding: .4rem 0 .6rem !important; }
+  .story p { max-width: none !important; }
+  .points { grid-template-columns: repeat(3, 1fr) !important; gap: 6mm !important; padding: 0 !important; }
+  .links { display: block !important; padding: .5rem 0 0 !important; font-weight: 400 !important; }
+  .links a { display: block; }
+  .study > div { grid-template-columns: 1fr 1fr !important; gap: 8mm !important; }
+  .study p { padding-top: .15rem !important; }
+  .list ul, .rest ul { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: .8rem 8mm !important; }
+  .list li :is(p, span), .rest li :is(p, span) { margin: 0 !important; display: inline !important; }
+  .list li span::before, .rest li span::before { content: ' ('; white-space: pre; }
+  .list li span::after, .rest li span::after { content: ')'; }
+  article { margin-bottom: 1.4rem !important; }
+  article .in { grid-template-columns: 1fr 40mm !important; align-items: start !important; }
+  article h2 { padding: 0 !important; }
+  article .text { order: 0 !important; }
+
+  /* Case studies and articles */
+  .in { display: grid !important; grid-template-columns: 1fr 52mm !important; gap: 8mm !important; align-items: end !important; }
+  .org, .line { font-size: 1.15rem !important; }
+  .lead dl { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: .5rem 8mm !important; margin-top: 1rem !important; }
+  main.story { display: block !important; margin-top: 1.4rem !important; }
+  main.story > * { margin-bottom: .6rem !important; font-size: 1rem !important; }
+  main.story > h2 { font-size: 13pt !important; margin: 1.3rem 0 .4rem !important; }
+  main.story > h2 + * { margin-top: 0 !important; }
+  .row { display: flex !important; gap: 5mm !important; max-width: none !important; margin: .4rem 0 1rem !important; }
+  .row .image img { max-height: 78mm; object-fit: contain; object-position: left; }
+  .row .image:only-child { max-width: 110mm; }
+  figcaption { font-size: .9rem !important; padding-top: .2rem !important; }
+  .play { aspect-ratio: auto !important; }
+  .play svg, .youtube figcaption { display: none !important; }
+  .label { position: static !important; display: block !important; padding: 0 !important; }
+  .label b { font-size: 1rem !important; letter-spacing: 0 !important; margin: 0 !important; max-width: none !important; }
+  .label b::before { content: 'Video: '; }
+  .prose { margin: 1rem 0 0 !important; max-width: none !important; font-size: 1.05rem !important; line-height: 1.45 !important; }
+  .prose > * + * { margin-top: .6rem !important; }
+  .prose h2 { margin-top: 1.4rem !important; }
+  main > header p { padding: 0 !important; }
+  .prose pre { white-space: pre-wrap; overflow: visible !important; font-size: .85rem !important; line-height: 1.35 !important; padding: .4rem 0 .4rem 1rem !important; border-left: 2px solid #999; break-inside: auto; }
+  .prose blockquote { font-size: 1.3rem !important; margin: 1rem 0 !important; }
+  .prose img { max-height: 110mm; object-fit: contain; object-position: left; }
+
+  /* Write out where links go. */
+  .links a[href^='/']::after { content: ' (utkarshanand140.github.io' attr(href) ')'; font-weight: 400; font-size: .85em; }
+  .links a[href^='http']::after, .after a[href^='http']::after, .play::after, .list h3 a[href^='http']::after, .prose a[href^='http']::after { content: ' (' attr(href) ')'; font-weight: 400; font-size: .85em; overflow-wrap: anywhere; }
+  .after { padding: 0 !important; margin: 0 !important; }
+  footer { margin-top: 1.6rem !important; break-inside: avoid; }
+  footer .mail { font-size: 1.15rem !important; padding: 0 !important; }
+  footer ul { padding: .2rem 0 !important; }
+  footer li a::after { content: ': ' attr(href); overflow-wrap: anywhere; }
+  footer ul { display: block !important; }
+  footer .uni { padding: 0 !important; }
+}
