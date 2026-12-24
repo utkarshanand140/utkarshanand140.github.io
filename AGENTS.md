@@ -8,7 +8,7 @@ This repo will be public. Never put private details (phone numbers, keys, privat
 - **Waiting on the owner:** pick A, B, C or a mix.
 - **Next:** round 2 (visual system page), round 3 (all page designs), then content, writing migration, project generator, finishing, launch.
 - **Not yet done:** no GitHub repo, not deployed, no deploy workflow. The old site is still live.
-- **Old site fix:** branch `remove-template-demo-pages` in the old repo's local clone (`../personal-website`) removes template demo pages, including an awards list that belongs to someone else. Committed, not pushed. Push only with the owner's OK.
+- **Old site fix:** done on 2026-12-24. Template demo pages and another person's awards list were removed from the old repo, pushed, and confirmed gone (404) on the live site.
 - **Also found:** the old blog site serves a placeholder "Lorem ipsum" CV at `utkarsh-blogs.netlify.app/uploads/resume.pdf`. It goes away when that site becomes a redirect.
 
 ## 2. What this is
@@ -63,3 +63,4 @@ npm run build    # type check, then static build into dist/
 
 ## 7. Session log
 - **2026-12-24:** Planned the revamp and got it approved. Set up Astro, brought over photos, built design takes A, B and C. Prepared the old-site fix on a branch.
+- **2026-12-24:** Pushed the old-site fix with the owner's OK. Its local clone has an HTTPS remote with no saved login, so the push used the SSH address.
